@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.002.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "rabberjackies", "rabberjackies.csproj", "{C8449BC7-7793-4580-A008-88D2A7FF0FFD}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "tests", "tests\tests.csproj", "{9519CDA6-4018-4898-BB6C-F7D17469DF30}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C8449BC7-7793-4580-A008-88D2A7FF0FFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C8449BC7-7793-4580-A008-88D2A7FF0FFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C8449BC7-7793-4580-A008-88D2A7FF0FFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C8449BC7-7793-4580-A008-88D2A7FF0FFD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9519CDA6-4018-4898-BB6C-F7D17469DF30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9519CDA6-4018-4898-BB6C-F7D17469DF30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9519CDA6-4018-4898-BB6C-F7D17469DF30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9519CDA6-4018-4898-BB6C-F7D17469DF30}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0EF87C37-AFA2-4EBB-BA0A-E0943F78A089}
+	EndGlobalSection
+EndGlobal
