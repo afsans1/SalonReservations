@@ -1,5 +1,5 @@
 namespace tests;
-
+using code;
 [TestClass]
 public class TestEsthetician
 {
@@ -62,5 +62,19 @@ public class TestClient
     [TestMethod]
     public void TestMethod1()
     {
+    }
+}
+[TestClass]
+public class TestBookedAppointment
+{
+
+    //Test the CreateAppointment()
+    //Test the DeleteAppointment()
+    [TestMethod]
+    // public void ValidDate(){
+    //     BookedAppointment ValidDate= new BookedAppointment(int 1, int 1, int 2025,Client Client,Esthetician Esthetician,String Detail );
+    // }
+
+    public void InValidDate(){
     }
 }
