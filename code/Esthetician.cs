@@ -11,7 +11,7 @@ namespace code {
         }
         public abstract void DoService();
         public abstract void ShowCalendar();
-        public abstract void ModifyCalendar();
+        public abstract void ModifyCalendar(int day, int month, int year, Client client, String detail);
 
     }
 }

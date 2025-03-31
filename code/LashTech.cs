@@ -10,8 +10,8 @@ namespace code {
         }
         public override void ShowCalendar() {
             foreach (BookedAppointment Appointment in Appointments) {
-                Console.WriteLine("Appointment on " + Appointment.Day + " " + Appointment.Month + " " + Appointment.Year + ", with " +
-                Appointment.Client.FirstName + " " + Appointment.Client.LastName + ": " + Appointment.Detail);
+                Console.WriteLine(Appointment.Client.FirstName + " " + Appointment.Client.LastName + "'s Lash Appointment on " + Appointment.Day + " " + 
+                    Appointment.Month + " " + Appointment.Year + ", with " + Appointment.Esthetician.FirstName + " " + Appointment.Esthetician.LastName + ": " + Appointment.Detail);
             }
         }
         public override void ModifyCalendar(int day, int month, int year, Client client, String detail) {
