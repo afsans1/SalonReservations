@@ -76,7 +76,7 @@ public class TestBookedAppointment
             NailTech nailtech = new NailTech("Jane", "Doe");
             String Detail = "nail appointment for almond shaped acrylics";
             //that is a valid date in the future
-            BookedAppointment ValidDate= new BookedAppointment( 16, 4, 2025,client,nailtech, Detail );
+            BookedAppointment ValidDate= new BookedAppointment( 16, 4, 2025,3,client,nailtech, Detail );
             CorrectDate = true;
         }catch(Exception e){
             //do nothing
@@ -91,7 +91,7 @@ public class TestBookedAppointment
             NailTech nailtech = new NailTech("Jane", "Doe");
             String Detail = "nail appointment for almond shaped acrylics";
             //there are 30 days in june not 31
-            BookedAppointment ValidDate= new BookedAppointment( 31, 6, 2025,client,nailtech, Detail );
+            BookedAppointment ValidDate= new BookedAppointment( 31, 6, 2025,3,client,nailtech, Detail );
             CorrectDate = true;
         }catch(Exception e){
             //do nothing
@@ -106,7 +106,7 @@ public class TestBookedAppointment
             NailTech nailtech = new NailTech("Jane", "Doe");
             String Detail = "nail appointment for almond shaped acrylics";
             //january first 2025 is in the past
-            BookedAppointment ValidDate= new BookedAppointment( 1, 1, 2025,client,nailtech, Detail );
+            BookedAppointment ValidDate= new BookedAppointment( 1, 1, 2025,3,client,nailtech, Detail );
             CorrectDate = true;
         }catch(Exception e){
             //do nothing
