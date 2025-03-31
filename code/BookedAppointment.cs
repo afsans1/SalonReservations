@@ -3,11 +3,19 @@ namespace code {
         public int Day{get;set;}
         public int Month{get;set;}
         public int Year{get;set;}
+<<<<<<< HEAD
+=======
+        public int Hour{get;set;}
+>>>>>>> ac7e3c6a361f2cadbe553bd1be40f67beae477eb
         public Client Client{get;set;}
         public Esthetician Esthetician{get;set;}
         public String Detail{get;set;}
         
+<<<<<<< HEAD
         public BookedAppointment(int Day, int Month, int Year,Client Client,Esthetician Esthetician,String Detail ){
+=======
+        public BookedAppointment(int Day, int Month, int Year,int Hour,Client Client,Esthetician Esthetician,String Detail ){
+>>>>>>> ac7e3c6a361f2cadbe553bd1be40f67beae477eb
             if (Month>=1 && Month<=12){
                 this.Month = Month;    
             }
@@ -24,6 +32,7 @@ namespace code {
             if (Year>=2025){
                 this.Year = Year;
             }
+<<<<<<< HEAD
             this.Client = Client;
             this.Esthetician = Esthetician;
             this.Detail = Detail;
@@ -31,6 +40,26 @@ namespace code {
 
         //public CreateAppointment(){//add to database}
         //public DeleteAppointment(){//rm from database}
+=======
+            if(Hour<=24 && Hour>0){
+                this.Hour = Hour;
+            }
+            this.Client = Client;
+            this.Esthetician = Esthetician;
+            this.Detail = Detail;
+            //if the ints they inputted are invalid they would be defaulted to 0 which isnt allowed
+            if(this.Day==0||this.Month==0||this.Year==0||this.Hour==0){
+                throw new ArgumentException("Invalid date!");
+            }     
+            //converting the ints defining the date to a DateTime data type to make sure it is a future date and not a for today or the past
+            //found this here:https://stackoverflow.com/questions/16208671/how-to-convert-int-into-time-in-c
+            DateTime appointment = new DateTime(this.Year, this.Month,this.Day,this.Hour,0,0);
+            DateTime currentDate = DateTime.Today;
+            if (appointment<currentDate){
+                throw new ArgumentException("You cannot make an appointment on this date");
+            }
+        }
+>>>>>>> ac7e3c6a361f2cadbe553bd1be40f67beae477eb
         
     }
 }

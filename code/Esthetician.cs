@@ -15,11 +15,11 @@ namespace code {
         public void ShowCalendar() {
             foreach (BookedAppointment Appointment in Appointments) {
                 Console.WriteLine(Appointment.Client.FirstName + " " + Appointment.Client.LastName + "'s Appointment on " + Appointment.Day + " " + 
-                    Appointment.Month + " " + Appointment.Year + ", with " + Appointment.Esthetician.FirstName + " " + Appointment.Esthetician.LastName + ": " + Appointment.Detail);
+                    Appointment.Month + " " + Appointment.Year + "at " + Appointment.Hour + ", with " + Appointment.Esthetician.FirstName + " " + Appointment.Esthetician.LastName + ": " + Appointment.Detail);
             }
         }
-        public void ModifyCalendar(int day, int month, int year, Client client, String detail) {
-            BookedAppointment newAppointment = new BookedAppointment(day, month, year, client, this, detail);
+        public void ModifyCalendar(int day, int month, int year, int Hour, Client client, String detail) {
+            BookedAppointment newAppointment = new BookedAppointment(day, month, year, Hour, client, this, detail);
             Appointments.Add(newAppointment);
         }
     }
