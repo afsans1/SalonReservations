@@ -1,9 +1,26 @@
-using code;
-public abstract class Esthetician : User{
-//     public SanitizingWipes SanitizingWipes;
-//     public Calendar Calendar;
-//     protected abstract void DoService();
-//     protected abstract void ShowCalendar();
-//     protected abstract void ModifyCalendar();
+namespace code {
+    public abstract class Esthetician : User {
+        // public SanitizingWipes SanitizingWipes;
+        // public Calendar Calendar;
+        public String FirstName {get; set;}
+        public String LastName {get; set;}
+        public List<BookedAppointment> Appointments {get; set;}
 
+        public Esthetician(String firstname, String lastname) {
+            this.FirstName = firstname;
+            this.LastName = lastname;
+            this.Appointments = new List<BookedAppointment>();
+        }
+        public abstract void DoService();
+        public void ShowCalendar() {
+            foreach (BookedAppointment Appointment in Appointments) {
+                Console.WriteLine(Appointment.Client.FirstName + " " + Appointment.Client.LastName + "'s Appointment on " + Appointment.Day + " " + 
+                    Appointment.Month + " " + Appointment.Year + ", with " + Appointment.Esthetician.FirstName + " " + Appointment.Esthetician.LastName + ": " + Appointment.Detail);
+            }
+        }
+        public void ModifyCalendar(int day, int month, int year, Client client, String detail) {
+            BookedAppointment newAppointment = new BookedAppointment(day, month, year, client, this, detail);
+            Appointments.Add(newAppointment);
+        }
+    }
 }
