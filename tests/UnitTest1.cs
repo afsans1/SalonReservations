@@ -1,5 +1,5 @@
 namespace tests;
-
+using code;
 [TestClass]
 public class TestEsthetician
 {
@@ -62,5 +62,21 @@ public class TestClient
     [TestMethod]
     public void TestMethod1()
     {
+    }
+}
+[TestClass]
+public class TestBookedAppointment
+{
+
+    [TestMethod]
+    public void ValidDate(){
+        Client client = null;
+        NailTech nailtech = new NailTech("Jane", "Doe");
+        String Detail = "nail appointment for almond shaped acrylics";
+        BookedAppointment ValidDate= new BookedAppointment( 1, 1, 2025,client,nailtech, Detail );
+        Assert.AreNotEqual();
+    }
+
+    public void InValidDate(){
     }
 }
