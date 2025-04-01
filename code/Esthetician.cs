@@ -4,7 +4,7 @@ namespace code {
         // public Calendar Calendar;
         public String FirstName {get; set;}
         public String LastName {get; set;}
-        public List<BookedAppointment> Appointments {get; set;}
+        public List<BookedAppointment>? Appointments {get; set;}
 
         public Esthetician(String firstname, String lastname) {
             this.FirstName = firstname;

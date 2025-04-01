@@ -1,7 +1,7 @@
 namespace code {
     public class Client : User {
         // public Calendar Calendar;
-        public BookedAppointment BookedAppointment {get; set;}
+        public BookedAppointment? BookedAppointment {get; set;}
         public String FirstName {get; set;}
         public String LastName {get; set;}
         public int Balance {get; set;}
