@@ -1,30 +1,20 @@
 namespace tests;
 using code;
-[TestClass]
-public class TestEsthetician {
-
-    //Test the showCalendar()
-    //Test the ModifyCalendar()
-    [TestMethod]
-    public void TestShowCalendar() {
-
-    }
-
-    [TestMethod]
-    public void TestModifyCalendar() {
-
-    }
-
-}
 
 [TestClass]
 public class TestNailTech {
 
-    //Test the showCalendar()
     //Test the DoService() -- check fields in database, tbd later
-    //Test the ModifyCalendar()
+
     [TestMethod]
     public void TestShowCalendar() {
+        LashTech lashtech = new LashTech("Lash", "Tech");
+        Client client = new Client("Fname", "Lname", null);
+
+        BookedAppointment testappointment = new BookedAppointment(19, 4, 2025, client, lashtech, "lash extension appointment");
+        lashtech.Appointments.add(testappointment);
+
+        
 
     }
 
@@ -64,18 +54,23 @@ public class TestUser
     {
     }
 }
-[TestClass]
-public class TestClient
-{
 
-    //Test the CancelBooked()
+[TestClass]
+public class TestClient {
+
     //Test the BookedAppointment field
     //Test the ShowCalendar()
     [TestMethod]
-    public void TestMethod1()
-    {
+    public void TestBookedAppointment() {
+
+    }
+
+    [TestMethod]
+    public void TestShowCalendar() {
+
     }
 }
+
 [TestClass]
 public class TestBookedAppointment
 {

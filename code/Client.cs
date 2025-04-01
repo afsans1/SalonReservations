@@ -12,7 +12,7 @@ namespace code {
             this.BookedAppointment = BookedAppointment;
             // get data for Balance from the database
         }
-
+        
         public void showCalendar() {
             if(BookedAppointment != null) {
                 Console.WriteLine(this.FirstName + " " + this.LastName + "'s " + BookedAppointment.Detail + ": \n" + " on" +
