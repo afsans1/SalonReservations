@@ -14,7 +14,7 @@ public class TestNailTech {
         BookedAppointment testappointment = new BookedAppointment(21, 5, 2025, 4, client, nailtech, "green acrylics");
         nailtech.Appointments.Add(testappointment);
 
-        String expected = "Fname Lname's Appointment on 21/5/2025 at 4, with Nail Tech: green acrylics";
+        String expected = "Fname Lname's Appointment on 21/5/2025 at 4, with Nail Tech: green acrylics\n";
         Assert.AreEqual(expected, nailtech.ShowCalendar());
     }
 
@@ -39,17 +39,35 @@ public class TestNailTech {
 [TestClass]
 public class TestLashTech {
 
-    //Test the showCalendar()
     //Test the DoService() -- check fields in database, tbd later
-    //Test the ModifyCalendar()
+
     [TestMethod]
     public void TestShowCalendar() {
+        LashTech lashtech = new LashTech("Lash", "Tech");
+        Client client = new Client("Fname", "Lname", null);
 
+        BookedAppointment testappointment = new BookedAppointment(27, 9, 2025, 2, client, lashtech, "lash extensions");
+        lashtech.Appointments.Add(testappointment);
+
+        String expected = "Fname Lname's Appointment on 27/9/2025 at 2, with Lash Tech: lash extensions\n";
+        Assert.AreEqual(expected, lashtech.ShowCalendar());
     }
 
     [TestMethod]
     public void TestModifyCalendar() {
+        LashTech lashtech = new LashTech("Lash", "Tech");
+        Client client = new Client("Fname", "Lname", null);
 
+        lashtech.ModifyCalendar(13, 7, 2025, 5, client, "lash extensions");
+        BookedAppointment newApt = lashtech.Appointments[0];
+
+        Assert.AreEqual(13, newApt.Day);
+        Assert.AreEqual(7, newApt.Month);
+        Assert.AreEqual(2025, newApt.Year);
+        Assert.AreEqual(5, newApt.Hour);
+        Assert.AreEqual(client, newApt.Client);
+        Assert.AreEqual(lashtech, newApt.Esthetician);
+        Assert.AreEqual("lash extensions", newApt.Detail);
     }
 }
 
