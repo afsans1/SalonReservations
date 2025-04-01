@@ -6,7 +6,7 @@ namespace code {
         public String LastName {get; set;}
         public int Balance {get; set;}
 
-        public Client(String FirstName, String LastName, BookedAppointment BookedAppointment) {
+        public Client(String FirstName, String LastName, BookedAppointment? BookedAppointment) {
             this.FirstName = FirstName;
             this.LastName = LastName;
             this.BookedAppointment = BookedAppointment;
