@@ -15,7 +15,7 @@ namespace code {
 
         public String showCalendar() {
             if(BookedAppointment != null) {
-                return this.FirstName + " " + this.LastName + "'s " + BookedAppointment.Detail + ": \n" + " on" +
+                return this.FirstName + " " + this.LastName + "'s " + BookedAppointment.Detail + ": \n" + " on " +
                 BookedAppointment.Day + "/" + BookedAppointment.Month + "/" + BookedAppointment.Year + " at " + BookedAppointment.Hour + 
                 " with " + BookedAppointment.Esthetician.FirstName + " " + BookedAppointment.Esthetician.LastName;
             } else {
