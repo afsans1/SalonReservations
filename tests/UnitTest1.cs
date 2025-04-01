@@ -14,15 +14,8 @@ public class TestNailTech {
         BookedAppointment testappointment = new BookedAppointment(21, 5, 2025, 4, client, nailtech, "green acrylics");
         nailtech.Appointments.Add(testappointment);
 
-        BookedAppointment newApt = nailtech.Appointments[0];
-
-        Assert.AreEqual(21, newApt.Day);
-        Assert.AreEqual(5, newApt.Month);
-        Assert.AreEqual(2025, newApt.Year);
-        Assert.AreEqual(4, newApt.Hour);
-        Assert.AreEqual(client, newApt.Client);
-        Assert.AreEqual(nailtech, newApt.Esthetician);
-        Assert.AreEqual("green acrylics", newApt.Detail);
+        String expected = "Fname Lname's Appointment on 21/5/2025 at 4, with Nail Tech: green acrylics";
+        Assert.AreEqual(expected, nailtech.ShowCalendar());
     }
 
     [TestMethod]
