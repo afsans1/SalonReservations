@@ -5,11 +5,13 @@ namespace code {
         public String FirstName {get; set;}
         public String LastName {get; set;}
         public int Balance {get; set;}
+        public String Username {get; set;}
 
-        public Client(String FirstName, String LastName, BookedAppointment? BookedAppointment) {
+        public Client(String FirstName, String LastName, BookedAppointment? BookedAppointment, String Username) {
             this.FirstName = FirstName;
             this.LastName = LastName;
             this.BookedAppointment = BookedAppointment;
+            this.Username = Username;
             // get data for Balance from the database
         }
 
