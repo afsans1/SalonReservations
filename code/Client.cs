@@ -13,13 +13,13 @@ namespace code {
             // get data for Balance from the database
         }
 
-        public void showCalendar() {
+        public String showCalendar() {
             if(BookedAppointment != null) {
-                Console.WriteLine(this.FirstName + " " + this.LastName + "'s " + BookedAppointment.Detail + ": \n" + " on" +
+                return this.FirstName + " " + this.LastName + "'s " + BookedAppointment.Detail + ": \n" + " on" +
                 BookedAppointment.Day + "/" + BookedAppointment.Month + "/" + BookedAppointment.Year + " at " + BookedAppointment.Hour + 
-                " with " + BookedAppointment.Esthetician.FirstName + " " + BookedAppointment.Esthetician.LastName);
+                " with " + BookedAppointment.Esthetician.FirstName + " " + BookedAppointment.Esthetician.LastName;
             } else {
-                Console.WriteLine("You have no appointment scheduled!");
+                return "You have no appointment scheduled!";
             }
         }
     }

@@ -12,11 +12,13 @@ namespace code {
             this.Appointments = new List<BookedAppointment>();
         }
         public abstract void DoService();
-        public void ShowCalendar() {
+        public String ShowCalendar() {
+            String Calendar = "";
             foreach (BookedAppointment Appointment in Appointments) {
-                Console.WriteLine(Appointment.Client.FirstName + " " + Appointment.Client.LastName + "'s Appointment on " + Appointment.Day + "/" + 
-                    Appointment.Month + "/" + Appointment.Year + "at " + Appointment.Hour + ", with " + Appointment.Esthetician.FirstName + " " + Appointment.Esthetician.LastName + ": " + Appointment.Detail);
+                Calendar += Appointment.Client.FirstName + " " + Appointment.Client.LastName + "'s Appointment on " + Appointment.Day + "/" + 
+                    Appointment.Month + "/" + Appointment.Year + "at " + Appointment.Hour + ", with " + Appointment.Esthetician.FirstName + " " + Appointment.Esthetician.LastName + ": " + Appointment.Detail + "\n";
             }
+            return Calendar;
         }
         public void ModifyCalendar(int day, int month, int year, int Hour, Client client, String detail) {
             BookedAppointment newAppointment = new BookedAppointment(day, month, year, Hour, client, this, detail);
