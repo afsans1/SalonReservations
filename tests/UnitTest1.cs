@@ -1,41 +1,53 @@
 namespace tests;
 using code;
 [TestClass]
-public class TestEsthetician
-{
+public class TestEsthetician {
 
     //Test the showCalendar()
-    //Test the DoService() -- check fields in database
     //Test the ModifyCalendar()
     [TestMethod]
-    public void TestMethod1()
-    {
+    public void TestShowCalendar() {
+
+    }
+
+    [TestMethod]
+    public void TestModifyCalendar() {
+
+    }
+
+}
+
+[TestClass]
+public class TestNailTech {
+
+    //Test the showCalendar()
+    //Test the DoService() -- check fields in database, tbd later
+    //Test the ModifyCalendar()
+    [TestMethod]
+    public void TestShowCalendar() {
+
+    }
+
+    [TestMethod]
+    public void TestModifyCalendar() {
+
     }
 }
 
 [TestClass]
-public class TestNailTech
-{
+public class TestLashTech {
 
     //Test the showCalendar()
-    //Test the DoService() -- check fields in database
+    //Test the DoService() -- check fields in database, tbd later
     //Test the ModifyCalendar()
     [TestMethod]
-    public void TestMethod1()
-    {
+    public void TestShowCalendar() {
+
     }
-}
 
-[TestClass]
-public class TestLashTech
-{
-
-    //Test the showCalendar()
-    //Test the DoService() -- check fields in database
-    //Test the ModifyCalendar()
     [TestMethod]
-    public void TestMethod1()
-    {
+    public void TestModifyCalendar() {
+
     }
 }
 
@@ -68,18 +80,6 @@ public class TestClient
 public class TestBookedAppointment
 {
 
-<<<<<<< HEAD
-    //Test the CreateAppointment()
-    //Test the DeleteAppointment()
-    [TestMethod]
-    // public void ValidDate(){
-    //     BookedAppointment ValidDate= new BookedAppointment(int 1, int 1, int 2025,Client Client,Esthetician Esthetician,String Detail );
-    // }
-
-    public void InValidDate(){
-    }
-}
-=======
     [TestMethod]
     public void ValidDate(){
         Boolean CorrectDate = false;
@@ -126,4 +126,3 @@ public class TestBookedAppointment
         Assert.AreEqual(false, CorrectDate);
     }
 }
->>>>>>> ac7e3c6a361f2cadbe553bd1be40f67beae477eb

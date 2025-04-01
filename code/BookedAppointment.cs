@@ -3,19 +3,12 @@ namespace code {
         public int Day{get;set;}
         public int Month{get;set;}
         public int Year{get;set;}
-<<<<<<< HEAD
-=======
         public int Hour{get;set;}
->>>>>>> ac7e3c6a361f2cadbe553bd1be40f67beae477eb
         public Client Client{get;set;}
         public Esthetician Esthetician{get;set;}
         public String Detail{get;set;}
         
-<<<<<<< HEAD
-        public BookedAppointment(int Day, int Month, int Year,Client Client,Esthetician Esthetician,String Detail ){
-=======
         public BookedAppointment(int Day, int Month, int Year,int Hour,Client Client,Esthetician Esthetician,String Detail ){
->>>>>>> ac7e3c6a361f2cadbe553bd1be40f67beae477eb
             if (Month>=1 && Month<=12){
                 this.Month = Month;    
             }
@@ -32,15 +25,6 @@ namespace code {
             if (Year>=2025){
                 this.Year = Year;
             }
-<<<<<<< HEAD
-            this.Client = Client;
-            this.Esthetician = Esthetician;
-            this.Detail = Detail;
-        }
-
-        //public CreateAppointment(){//add to database}
-        //public DeleteAppointment(){//rm from database}
-=======
             if(Hour<=24 && Hour>0){
                 this.Hour = Hour;
             }
@@ -59,7 +43,6 @@ namespace code {
                 throw new ArgumentException("You cannot make an appointment on this date");
             }
         }
->>>>>>> ac7e3c6a361f2cadbe553bd1be40f67beae477eb
         
     }
 }
