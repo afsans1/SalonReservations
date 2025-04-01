@@ -4,12 +4,14 @@ namespace code {
         // public Calendar Calendar;
         public String FirstName {get; set;}
         public String LastName {get; set;}
-        public List<BookedAppointment> Appointments {get; set;}
+        public List<BookedAppointment>? Appointments {get; set;}
+        public String Username {get; set;}
 
-        public Esthetician(String firstname, String lastname) {
+        public Esthetician(String firstname, String lastname, String username) {
             this.FirstName = firstname;
             this.LastName = lastname;
             this.Appointments = new List<BookedAppointment>();
+            this.Username = username;
         }
         public abstract void DoService();
         public String ShowCalendar() {
