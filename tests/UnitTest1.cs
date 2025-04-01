@@ -89,11 +89,6 @@ public class TestUser
 public class TestClient {
 
     [TestMethod]
-    public void TestBookedAppointment() {
-
-    }
-
-    [TestMethod]
     public void TestShowCalendar() {
         LashTech lashtech = new LashTech("Lash", "Tech");
         Client client = new Client("Fname", "Lname", null);
@@ -107,6 +102,11 @@ public class TestClient {
 
     [TestMethod]
     public void TestShowCalendarWhenNull() {
+        LashTech lashtech = new LashTech("Lash", "Tech");
+        Client client = new Client("Fname", "Lname", null);
+
+        String expected = "You have no appointment scheduled!";
+        Assert.AreEqual(expected, client.showCalendar());
     }
 }
 
