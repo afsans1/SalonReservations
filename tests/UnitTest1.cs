@@ -88,8 +88,6 @@ public class TestUser
 [TestClass]
 public class TestClient {
 
-    //Test the BookedAppointment field
-    //Test the ShowCalendar()
     [TestMethod]
     public void TestBookedAppointment() {
 
@@ -97,7 +95,18 @@ public class TestClient {
 
     [TestMethod]
     public void TestShowCalendar() {
+        LashTech lashtech = new LashTech("Lash", "Tech");
+        Client client = new Client("Fname", "Lname", null);
 
+        BookedAppointment testappointment = new BookedAppointment(2, 10, 2025, 1, client, lashtech, "lash extensions");
+        client.BookedAppointment = testappointment;
+
+        String expected = "Fname Lname's lash extensions: \n on 2/10/2025 at 1 with Lash Tech";
+        Assert.AreEqual(expected, client.showCalendar());
+    }
+
+    [TestMethod]
+    public void TestShowCalendarWhenNull() {
     }
 }
 
