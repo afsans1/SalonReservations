@@ -14,8 +14,8 @@ namespace code {
         public abstract void DoService();
         public void ShowCalendar() {
             foreach (BookedAppointment Appointment in Appointments) {
-                Console.WriteLine(Appointment.Client.FirstName + " " + Appointment.Client.LastName + "'s Appointment on " + Appointment.Day + " " + 
-                    Appointment.Month + " " + Appointment.Year + "at " + Appointment.Hour + ", with " + Appointment.Esthetician.FirstName + " " + Appointment.Esthetician.LastName + ": " + Appointment.Detail);
+                Console.WriteLine(Appointment.Client.FirstName + " " + Appointment.Client.LastName + "'s Appointment on " + Appointment.Day + "/" + 
+                    Appointment.Month + "/" + Appointment.Year + "at " + Appointment.Hour + ", with " + Appointment.Esthetician.FirstName + " " + Appointment.Esthetician.LastName + ": " + Appointment.Detail);
             }
         }
         public void ModifyCalendar(int day, int month, int year, int Hour, Client client, String detail) {
