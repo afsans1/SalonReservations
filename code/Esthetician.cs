@@ -16,7 +16,7 @@ namespace code {
             String Calendar = "";
             foreach (BookedAppointment Appointment in Appointments) {
                 Calendar += Appointment.Client.FirstName + " " + Appointment.Client.LastName + "'s Appointment on " + Appointment.Day + "/" + 
-                    Appointment.Month + "/" + Appointment.Year + "at " + Appointment.Hour + ", with " + Appointment.Esthetician.FirstName + " " + Appointment.Esthetician.LastName + ": " + Appointment.Detail + "\n";
+                    Appointment.Month + "/" + Appointment.Year + " at " + Appointment.Hour + ", with " + Appointment.Esthetician.FirstName + " " + Appointment.Esthetician.LastName + ": " + Appointment.Detail + "\n";
             }
             return Calendar;
         }
