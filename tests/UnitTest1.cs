@@ -68,18 +68,6 @@ public class TestClient
 public class TestBookedAppointment
 {
 
-<<<<<<< HEAD
-    //Test the CreateAppointment()
-    //Test the DeleteAppointment()
-    [TestMethod]
-    // public void ValidDate(){
-    //     BookedAppointment ValidDate= new BookedAppointment(int 1, int 1, int 2025,Client Client,Esthetician Esthetician,String Detail );
-    // }
-
-    public void InValidDate(){
-    }
-}
-=======
     [TestMethod]
     public void ValidDate(){
         Boolean CorrectDate = false;
@@ -96,6 +84,7 @@ public class TestBookedAppointment
         Assert.AreEqual(true, CorrectDate);
     }
 
+    [TestMethod]
     public void InValidDate(){
         Boolean CorrectDate = false;
         try{
@@ -103,14 +92,15 @@ public class TestBookedAppointment
             NailTech nailtech = new NailTech("Jane", "Doe");
             String Detail = "nail appointment for almond shaped acrylics";
             //there are 30 days in june not 31
-            BookedAppointment ValidDate= new BookedAppointment( 31, 6, 2025,3,client,nailtech, Detail );
+            BookedAppointment ValidDate= new BookedAppointment( 31 , 6, 2025,3,client,nailtech, Detail );
             CorrectDate = true;
         }catch(Exception e){
             //do nothing
         }
         Assert.AreEqual(false, CorrectDate);
     }
-
+    
+    [TestMethod]
     public void InValidPastDate(){
         Boolean CorrectDate = false;
         try{
@@ -126,4 +116,3 @@ public class TestBookedAppointment
         Assert.AreEqual(false, CorrectDate);
     }
 }
->>>>>>> ac7e3c6a361f2cadbe553bd1be40f67beae477eb
