@@ -9,7 +9,7 @@ namespace code {
             // get data for Balance from the database
         }
 
-        public String ShowCalendar() {
+        public override String ShowCalendar() {
             if(BookedAppointment != null) {
                 return this.FirstName + " " + this.LastName + "'s " + BookedAppointment.Detail + ": \n" + " on " +
                 BookedAppointment.Day + "/" + BookedAppointment.Month + "/" + BookedAppointment.Year + " at " + BookedAppointment.Hour + 
