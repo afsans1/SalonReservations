@@ -114,7 +114,7 @@ namespace code
                 .Where(a => a.Day == appointment.Day && a.Month == appointment.Month && a.Year == appointment.Year && a.Hour == appointment.Hour && a.Esthetician.Username.Equals(staff.Username))
                 .ToList();
             if(query.Length == 0){
-                throw new Eappointment.ception("You are not scheduled that day");
+                throw new Exception("You are not scheduled that day");
             }
             db.RemoveRange(query);
             db.SaveChanges();
@@ -122,17 +122,17 @@ namespace code
 
         //Removes specific client's appointment, returns refunded amount (if applicable) **SIMPLIFIED CURRENTLY**
         public void UserCancelAppointment(User client){
-            int reimburse = false
+            bool reimburse = false;
             DateTime today = DateTime.Now;
             var query = db.BookedAppointments
                 .Where(a => a.Client.Username.Equals(client.Username))
                 .ToList();
             if(query.Length == 0){
-                throw new Eappointment.ception("They aren't scheduled anywhere");
+                throw new Exception("They aren't scheduled anywhere");
             }
             foreach(BookedAppointment val in query){
                 //Date comparison not finalized, improve to make it more specific (IE two days notice for reimbursment)
-                DateTime cancellation = new DateTime(val.Year, val.Month, val.Day,val.Hour, 0,0)
+                DateTime cancellation = new DateTime(val.Year, val.Month, val.Day,val.Hour, 0,0);
                 if(DateTime.Compare(cancellation,today) > 0){
                     reimburse = true;
                 }
@@ -150,10 +150,10 @@ namespace code
             var query = db.BookedAppointments
                 .Where(a => a.Day == appointment.Day && a.Month == appointment.Month && a.Year == appointment.Year && a.Hour == appointment.Hour && a.Esthetician.Username.Equals(appointment.Esthetician.Username))
                 .ToList();
+            DateTime PossibleDate = new DateTime(appointment.Year, appointment.Month, appointment.Day,appointment.Hour, 0,0);
             foreach(BookedAppointment val in query){
-                //Date comparison not finalized, improve to make it more specific (IE two days notice for reimbursment)
-                DateTime PossibleAppointment = new DateTime(appointment.Year, appointment.Month, appointment.Day,appointment.Hour, 0,0)
-                if(DateTime.Compare(cancellation,today) == 0){
+                DateTime existingAppointment = new DateTime(val.Year, val.Month, val.Day,val.Hour, 0,0);
+                if((DateTime.Compare(existingAppointment,PossibleDate) == 0) || val.Esthetician.Equals(appointment.Esthetician)){
                     return false;
                 }
             }
