@@ -7,7 +7,7 @@ using System.Collections.Generic;
 public class RabbarJackiesContext : DbContext{
     public DbSet<BookedAppointment> BookedAppointment { get; set; }
     public DbSet<Esthetician> Esthetician { get; set; }
-    public DbSet<User> User { get; set; }
+    public DbSet<Client> Client { get; set; }
     string? DBUser=Environment.GetEnvironmentVariable("DATABASE_USER");
     string? DBName=Environment.GetEnvironmentVariable("DATABASE_NAME");
     string? DBPassword=Environment.GetEnvironmentVariable("DATABASE_PASSWORD");
