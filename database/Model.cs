@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 
 
-public class RabbarJackiesContext : DbContext{
+public class SalonContext : DbContext{
     public DbSet<BookedAppointment> BookedAppointment { get; set; }
     public DbSet<Esthetician> Esthetician { get; set; }
     public DbSet<Client> Client { get; set; }
@@ -14,7 +14,7 @@ public class RabbarJackiesContext : DbContext{
     string? DBPort=Environment.GetEnvironmentVariable("DATABASE_PORT");
     string? DBHost=Environment.GetEnvironmentVariable("DATABASE_HOST");
 
-    public RabbarJackiesContext()
+    public SalonContext()
     {
         var folder = Environment.SpecialFolder.LocalApplicationData;
         var path = Environment.GetFolderPath(folder);
