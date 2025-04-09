@@ -7,6 +7,10 @@ namespace code
 
         public SalonContext db {get;set;}
 
+        public UserManager(){
+            db = new SalonContext();
+        }
+
 
         private static string GetHash(HashAlgorithm hashAlgorithm, string input){
             // Convert the input string to a byte array and compute the hash.
