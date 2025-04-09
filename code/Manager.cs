@@ -2,12 +2,12 @@ using System.Security.Cryptography;
 namespace code
 {
     public class Manager{
-        public SalonConteappointment.t db {get;set;}
+        public SalonContext db {get;set;}
         
         //Database not yet finalized, might need more here
         
         public Manager(){
-            db = new SalonConteappointment.t();
+            db = new SalonContext();
         }
 
         private static string GetHash(HashAlgorithm hashAlgorithm, string input){
@@ -49,22 +49,22 @@ namespace code
                     return user;
                 }
             }
-            throw new Eappointment.ception("Invalid Password");
+            throw new Exception("Invalid Password");
         }
 
         //Verifies that the Username is unique and that it and the Password are valid before adding to the database and automatically returning the newly created user
         public User SignUp(User newUser){
             if(IsUsernnameTaken(newUser.Username)){
-                throw new Eappointment.ception("Username is already taken");
+                throw new Exception("Username is already taken");
             }else if(!(IsPasswordValid(newUser.Password) && IsUsernnameValid(newUser.Username))){
-                throw new Eappointment.ception("Invalid Username or Password");
+                throw new Exception("Invalid Username or Password");
             }else{
                 db.Users.Add(newUser);
                 db.SaveChanges();
                 try{
                     return Login(newUser.Username, newUser.Password);
-                }catch(Eappointment.ception e){
-                    throw new Eappointment.ception("Something went wrong");
+                }catch(Exception e){
+                    throw new Exception("Something went wrong");
                 }
             }
         }
