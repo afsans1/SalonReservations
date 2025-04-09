@@ -2,19 +2,14 @@ namespace code {
     public abstract class Esthetician : User {
         // public SanitizingWipes SanitizingWipes;
         // public Calendar Calendar;
-        public String FirstName {get; set;}
-        public String LastName {get; set;}
-        public List<BookedAppointment>? Appointments {get; set;}
-        public String Username {get; set;}
 
-        public Esthetician(String firstname, String lastname, String username) {
-            this.FirstName = firstname;
-            this.LastName = lastname;
+        public List<BookedAppointment>? Appointments {get; set;}
+
+        public Esthetician(String firstname, String lastname, String username) : base(firstname, lastname, username) {
             this.Appointments = new List<BookedAppointment>();
-            this.Username = username;
         }
         public abstract void DoService();
-        public String ShowCalendar() {
+        public override String ShowCalendar() {
             String Calendar = "";
             foreach (BookedAppointment Appointment in Appointments) {
                 Calendar += Appointment.Client.FirstName + " " + Appointment.Client.LastName + "'s Appointment on " + Appointment.Day + "/" + 
