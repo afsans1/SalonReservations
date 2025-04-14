@@ -10,7 +10,7 @@ namespace code
         }
 
         //Removes specific appointment by time and employee
-        public void EmployeeCancelAppointment(int xDay, int xMonth, int xYear, int xHour, User staff){
+        public void EmployeeCancelAppointment(int xDay, int xMonth, int xYear, int xHour, Esthetician staff){
             var query = db.BookedAppointments
                 .Where(a => a.Day == xDay && a.Month == xMonth && a.Year == xYear && a.Hour == xHour && a.Esthetician.Username.Equals(staff.Username))
                 .ToList();
@@ -22,7 +22,7 @@ namespace code
         }
 
         //Removes specific client's appointment, returns refunded amount (if applicable) **SIMPLIFIED CURRENTLY**
-        public void ClientCancelAppointment(User client){
+        public void ClientCancelAppointment(Client client){
             bool reimburse = false;
             DateTime today = DateTime.Now;
             var query = db.BookedAppointments
