@@ -28,8 +28,9 @@ namespace code
 
         //Returns boolean representing if Username is taken
         public bool IsUsernnameTaken(string xUsername){
-            var query = db.Users.Where(u => u.Username.Equals(xUsername));
-            return !(query.Count() == 0);
+            var query1 = db.Client.Where(u => u.Username.Equals(xUsername));
+            var query2 = db.Esthetician.Where(u => u.Username.Equals(xUsername));
+            return !(query1.Count() == 0 && query1.Count() == 0);
         }
 
         public bool IsUsernnameValid(string Username){
@@ -41,30 +42,40 @@ namespace code
         }
 
         //Searches for a user in database with corresponding Username and Password
-        public User Login(string xUser, string xPassword) {
-            var query = db.Users
-                .Where(u => u.Username.Equals(xUser))
+        public User Login(string xUsername, string xPassword) {
+            var query1 = db.Client
+                .Where(u => u.Username.Equals(xUsername))
                 .ToList();
-            foreach (var user in query)
+            var query2 = db.Esthetician
+                .Where(u => u.Username.Equals(xUsername))
+                .ToList();
+            //Could be simplified with some other query... probably
+            foreach (var client in query1)
             {
-                if(GetHash(user.Password).Equals(xPassword)){
-                    return user;
+                if(GetHash(client.Password).Equals(xPassword)){
+                    return client;
+                }
+            }
+            foreach (var staff in query2)
+            {
+                if(GetHash(staff.Password).Equals(xPassword)){
+                    return staff;
                 }
             }
             throw new Exception("Invalid Password");
         }
 
-        //Verifies that the Username is unique and that it and the Password are valid before adding to the database and automatically returning the newly created user
-        public User SignUp(User newUser){
-            if(IsUsernnameTaken(newUser.Username)){
+        //Verifies that the Username is unique and that it and the Password are valid before adding to the database and automatically returning the newly created Client
+        public User SignUp(User newClient){
+            if(IsUsernnameTaken(newClient.Username)){
                 throw new Exception("Username is already taken");
-            }else if(!(IsPasswordValid(newUser.Password) && IsUsernnameValid(newUser.Username))){
+            }else if(!(IsPasswordValid(newClient.Password) && IsUsernnameValid(newClient.Username))){
                 throw new Exception("Invalid Username or Password");
             }else{
-                db.Users.Add(newUser);
+                db.Client.Add(newClient);
                 db.SaveChanges();
                 try{
-                    return Login(newUser.Username, newUser.Password);
+                    return Login(newClient.Username, newClient.Password);
                 }catch(Exception e){
                     throw new Exception("Something went wrong");
                 }
@@ -73,29 +84,36 @@ namespace code
 
         //Changes the Password of given user to newPassword (this assumes that the method will only be called by the currently logged user)
         public void ChangePassword(User user, string newPassword){
-            var query = db.Users
+            var query1 = db.Client
                 .SelectMany(mu => mu.Where(u => u.Username.Equals(user.Username)))
                 .ToList();
-
+            var query2 = db.Esthetician
+                .SelectMany(mu => mu.Where(u => u.Username.Equals(user.Username)))
+                .ToList();
             //KEEP EYE ON THIS, DON'T FULLY TRUST    
-            query.ForEach(u => u.Password = GetHash(newPassword));
+            query1.ForEach(u => u.Password = GetHash(newPassword));
+            query2.ForEach(u => u.Password = GetHash(newPassword));
             db.SaveChanges();
         }
 
         //Removes all record of user, whether they be staff or client
         public void DeleteUser(User user){
-            var query1 = db.Users
+            var query1 = db.Client
                 .Where(u => u.Username.Equals(user.Username))
                 .ToList();
-            var query2 = db.BookedAppointments
-                .Where(a => a.Client.Username.Equals(user.Username))
+            var query2 = db.Esthetician
+                .Where(u => u.Username.Equals(user.Username))
                 .ToList();
             var query3 = db.BookedAppointments
+                .Where(a => a.Client.Username.Equals(user.Username))
+                .ToList();
+            var query4 = db.BookedAppointments
                 .Where(a => a.Esthetician.Username.Equals(user.Username))
                 .ToList();
-            db.RemoveRange(query2);
             db.RemoveRange(query3);
+            db.RemoveRange(query4);
             db.RemoveRange(query1);
+            db.RemoveRange(query2);
             db.SaveChanges();
         }
    }
