@@ -8,10 +8,10 @@ namespace code {
         public UserManager Manager {get;}
 
         public User(String firstname, String lastname, String username) {
-            this.FirstName = FirstName;
-            this.LastName = LastName;
+            this.FirstName = firstname;
+            this.LastName = lastname;
             this.Username = username;
-            this.Manager = new Manager();
+            this.Manager = new UserManager();
         }
 
         public abstract String ShowCalendar();
