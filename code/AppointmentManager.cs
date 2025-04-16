@@ -14,7 +14,7 @@ namespace code
             var query = db.BookedAppointment
                 .Where(a => a.Day == xDay && a.Month == xMonth && a.Year == xYear && a.Hour == xHour && a.Esthetician.Username.Equals(staff.Username))
                 .ToList();
-            if(query.Length == 0){
+            if(query.Count == 0){
                 throw new Exception("You are not scheduled that day");
             }
             db.RemoveRange(query);
@@ -28,7 +28,7 @@ namespace code
             var query = db.BookedAppointment
                 .Where(a => a.Client.Username.Equals(client.Username))
                 .ToList();
-            if(query.Length == 0){
+            if(query.Count == 0){
                 throw new Exception("They aren't scheduled anywhere");
             }
             foreach(BookedAppointment val in query){
