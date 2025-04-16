@@ -9,6 +9,7 @@ namespace code {
         public String Password {get; set;}
         public UserManager Manager {get;}
 
+        public User() {}
         public User(String firstname, String lastname, String username, String password) {
             this.FirstName = firstname;
             this.LastName = lastname;

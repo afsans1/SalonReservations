@@ -4,9 +4,10 @@ namespace code {
         public BookedAppointment? BookedAppointment {get; set;}
         public int Balance {get; set;}
 
-        public Client(String firstname, String lastname, String username, String password, BookedAppointment? bookedappointment) : base(firstname, lastname, username, password){
+        public Client() {}
+        public Client(String firstname, String lastname, String username, String password, BookedAppointment? bookedappointment, int balance) : base(firstname, lastname, username, password){
             this.BookedAppointment = bookedappointment;
-            // get data for Balance from the database
+            this.Balance = balance;
         }
 
         public override String ShowCalendar() {
