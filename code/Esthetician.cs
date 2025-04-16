@@ -4,11 +4,19 @@ namespace code {
         // public Calendar Calendar;
 
         public List<BookedAppointment>? Appointments {get; set;}
+        public ResourceManager ResourceManager {get;}
 
+        public Esthetician() {}
+        
         public Esthetician(String firstname, String lastname, String username, String password) : base(firstname, lastname, username, password) {
             this.Appointments = new List<BookedAppointment>();
+            this.ResourceManager = new ResourceManager();
         }
-        public abstract void DoService();
+
+        // public abstract void DoService();
+
+        // public abstract void AddResources();
+
         public override String ShowCalendar() {
             String Calendar = "";
             foreach (BookedAppointment Appointment in Appointments) {
