@@ -38,7 +38,7 @@ namespace code
                     reimburse = true;
                 }
             }
-            var CurrentUser = db.Users.Username
+            var CurrentUser = db.Client
                 .Where(a => a.Username.Equals(client.Username))
                 .First();
             CurrentUser.Balance = CurrentUser.Balance + 100;
@@ -64,7 +64,7 @@ namespace code
         //Schedule appointment (to be called after all other checks are made)
         public void ScheduleAppointment(BookedAppointment appointment){
             db.Add(appointment);
-            var CurrentUser = db.Users.Username
+            var CurrentUser = db.Client
                 .Where(a => a.Username.Equals(appointment.Client.Username))
                 .First();
             CurrentUser.Balance = CurrentUser.Balance - 100;
