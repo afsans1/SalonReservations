@@ -8,8 +8,8 @@ public class TestNailTech {
 
     [TestMethod]
     public void TestShowCalendar() {
-        NailTech nailtech = new NailTech("Nail", "Tech");
-        Client client = new Client("Fname", "Lname", null);
+        NailTech nailtech = new NailTech("Nail", "Tech", "username", "password");
+        Client client = new Client("Fname", "Lname", "username", "password", null);
 
         BookedAppointment testappointment = new BookedAppointment(21, 5, 2025, 4, client, nailtech, "green acrylics");
         nailtech.Appointments.Add(testappointment);
@@ -20,8 +20,8 @@ public class TestNailTech {
 
     [TestMethod]
     public void TestModifyCalendar() {
-        NailTech nailtech = new NailTech("Nail", "Tech");
-        Client client = new Client("Fname", "Lname", null);
+        NailTech nailtech = new NailTech("Nail", "Tech", "username", "password");
+        Client client = new Client("Fname", "Lname", "username", "password", null);
 
         nailtech.ModifyCalendar(19, 4, 2025, 12, client, "red acrylics");
         BookedAppointment newApt = nailtech.Appointments[0];
@@ -43,8 +43,8 @@ public class TestLashTech {
 
     [TestMethod]
     public void TestShowCalendar() {
-        LashTech lashtech = new LashTech("Lash", "Tech");
-        Client client = new Client("Fname", "Lname", null);
+        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
+        Client client = new Client("Fname", "Lname", "username", "password", null);
 
         BookedAppointment testappointment = new BookedAppointment(27, 9, 2025, 2, client, lashtech, "lash extensions");
         lashtech.Appointments.Add(testappointment);
@@ -55,8 +55,8 @@ public class TestLashTech {
 
     [TestMethod]
     public void TestModifyCalendar() {
-        LashTech lashtech = new LashTech("Lash", "Tech");
-        Client client = new Client("Fname", "Lname", null);
+        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
+        Client client = new Client("Fname", "Lname", "username", "password", null);
 
         lashtech.ModifyCalendar(13, 7, 2025, 5, client, "lash extensions");
         BookedAppointment newApt = lashtech.Appointments[0];
@@ -71,42 +71,29 @@ public class TestLashTech {
     }
 }
 
-[TestClass]
-public class TestUser
-{
-
-    //Test the fetch for the Calendar
-    //Test the Login()
-    //Test the Logout()
-    //Test the EncryptPassword()
-    [TestMethod]
-    public void TestMethod1()
-    {
-    }
-}
 
 [TestClass]
 public class TestClient {
 
     [TestMethod]
     public void TestShowCalendar() {
-        LashTech lashtech = new LashTech("Lash", "Tech");
-        Client client = new Client("Fname", "Lname", null);
+        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
+        Client client = new Client("Fname", "Lname", "username", "password", null);
 
         BookedAppointment testappointment = new BookedAppointment(2, 10, 2025, 1, client, lashtech, "lash extensions");
         client.BookedAppointment = testappointment;
 
         String expected = "Fname Lname's lash extensions: \n on 2/10/2025 at 1 with Lash Tech";
-        Assert.AreEqual(expected, client.showCalendar());
+        Assert.AreEqual(expected, client.ShowCalendar());
     }
 
     [TestMethod]
     public void TestShowCalendarWhenNull() {
-        LashTech lashtech = new LashTech("Lash", "Tech");
-        Client client = new Client("Fname", "Lname", null);
+        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
+        Client client = new Client("Fname", "Lname", "username", "password", null);
 
         String expected = "You have no appointment scheduled!";
-        Assert.AreEqual(expected, client.showCalendar());
+        Assert.AreEqual(expected, client.ShowCalendar());
     }
 }
 
@@ -119,7 +106,7 @@ public class TestBookedAppointment
         Boolean CorrectDate = false;
         try{
             Client client = null;
-            NailTech nailtech = new NailTech("Jane", "Doe");
+            NailTech nailtech = new NailTech("Jane", "Doe", "username", "password");
             String Detail = "nail appointment for almond shaped acrylics";
             //that is a valid date in the future
             BookedAppointment ValidDate= new BookedAppointment( 16, 4, 2025,3,client,nailtech, Detail );
@@ -135,7 +122,7 @@ public class TestBookedAppointment
         Boolean CorrectDate = false;
         try{
             Client client = null;
-            NailTech nailtech = new NailTech("Jane", "Doe");
+            NailTech nailtech = new NailTech("Jane", "Doe", "username", "password");
             String Detail = "nail appointment for almond shaped acrylics";
             //there are 30 days in june not 31
             BookedAppointment ValidDate= new BookedAppointment( 31 , 6, 2025,3,client,nailtech, Detail );
@@ -151,7 +138,7 @@ public class TestBookedAppointment
         Boolean CorrectDate = false;
         try{
             Client client = null;
-            NailTech nailtech = new NailTech("Jane", "Doe");
+            NailTech nailtech = new NailTech("Jane", "Doe", "username", "password");
             String Detail = "nail appointment for almond shaped acrylics";
             //january first 2025 is in the past
             BookedAppointment ValidDate= new BookedAppointment( 1, 1, 2025,3,client,nailtech, Detail );

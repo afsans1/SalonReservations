@@ -5,12 +5,15 @@ namespace code {
         public String FirstName {get; set;}
         public String LastName {get; set;}
         public String Username {get; set;}
+
+        public String Password {get; set;}
         public UserManager Manager {get;}
 
-        public User(String firstname, String lastname, String username) {
+        public User(String firstname, String lastname, String username, String password) {
             this.FirstName = firstname;
             this.LastName = lastname;
             this.Username = username;
+            this.Password = password;
             this.Manager = new UserManager();
         }
 

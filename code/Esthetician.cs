@@ -5,7 +5,7 @@ namespace code {
 
         public List<BookedAppointment>? Appointments {get; set;}
 
-        public Esthetician(String firstname, String lastname, String username) : base(firstname, lastname, username) {
+        public Esthetician(String firstname, String lastname, String username, String password) : base(firstname, lastname, username, password) {
             this.Appointments = new List<BookedAppointment>();
         }
         public abstract void DoService();
