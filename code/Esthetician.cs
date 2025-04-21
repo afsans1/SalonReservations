@@ -19,7 +19,7 @@ namespace code {
 
         public override String ShowCalendar() {
             String Calendar = "";
-            foreach (BookedAppointment Appointment in Appointments) {
+            foreach(BookedAppointment Appointment in Appointments) {
                 Calendar += Appointment.Client.FirstName + " " + Appointment.Client.LastName + "'s Appointment on " + Appointment.Day + "/" + 
                     Appointment.Month + "/" + Appointment.Year + " at " + Appointment.Hour + ", with " + Appointment.Esthetician.FirstName + " " + Appointment.Esthetician.LastName + ": " + Appointment.Detail + "\n";
             }

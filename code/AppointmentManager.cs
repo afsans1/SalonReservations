@@ -11,10 +11,10 @@ namespace code
 
         //Removes specific appointment by time and employee
         public void EmployeeCancelAppointment(int xDay, int xMonth, int xYear, int xHour, Esthetician staff){
-            var query = db.BookedAppointments
+            var query = db.BookedAppointment
                 .Where(a => a.Day == xDay && a.Month == xMonth && a.Year == xYear && a.Hour == xHour && a.Esthetician.Username.Equals(staff.Username))
                 .ToList();
-            if(query.Length == 0){
+            if(query.Count == 0){
                 throw new Exception("You are not scheduled that day");
             }
             db.RemoveRange(query);
@@ -25,10 +25,10 @@ namespace code
         public void ClientCancelAppointment(Client client){
             bool reimburse = false;
             DateTime today = DateTime.Now;
-            var query = db.BookedAppointments
+            var query = db.BookedAppointment
                 .Where(a => a.Client.Username.Equals(client.Username))
                 .ToList();
-            if(query.Length == 0){
+            if(query.Count == 0){
                 throw new Exception("They aren't scheduled anywhere");
             }
             foreach(BookedAppointment val in query){
@@ -38,7 +38,7 @@ namespace code
                     reimburse = true;
                 }
             }
-            var CurrentUser = db.Users.Username
+            var CurrentUser = db.Client
                 .Where(a => a.Username.Equals(client.Username))
                 .First();
             CurrentUser.Balance = CurrentUser.Balance + 100;
@@ -48,7 +48,7 @@ namespace code
 
         //Verifies that a possible appointment doesn't overlap with another (to remove from client's options)
         public bool VerifyNoConflict(BookedAppointment appointment){
-            var query = db.BookedAppointments
+            var query = db.BookedAppointment
                 .Where(a => a.Day == appointment.Day && a.Month == appointment.Month && a.Year == appointment.Year && a.Hour == appointment.Hour && a.Esthetician.Username.Equals(appointment.Esthetician.Username))
                 .ToList();
             DateTime PossibleDate = new DateTime(appointment.Year, appointment.Month, appointment.Day,appointment.Hour, 0,0);
@@ -64,7 +64,7 @@ namespace code
         //Schedule appointment (to be called after all other checks are made)
         public void ScheduleAppointment(BookedAppointment appointment){
             db.Add(appointment);
-            var CurrentUser = db.Users.Username
+            var CurrentUser = db.Client
                 .Where(a => a.Username.Equals(appointment.Client.Username))
                 .First();
             CurrentUser.Balance = CurrentUser.Balance - 100;

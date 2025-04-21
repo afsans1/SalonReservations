@@ -29,14 +29,5 @@ namespace code {
             return resource;
         }
 
-
-        //      nail polish down after 15 uses
-        //     // wipes, nail files go down every time
-        //     // lashes wispy: 25   bold: 50
-        //     // lash glue after 100 clients
-        //     // acrylic powder 
-               // eye tape goes down by 2 every visit
-            
-
     }
 }

@@ -6,8 +6,11 @@ using System.Collections.Generic;
 
 public class SalonContext : DbContext{
     public DbSet<BookedAppointment> BookedAppointment { get; set; }
-    public DbSet<Esthetician> Esthetician { get; set; }
+
     public DbSet<Client> Client { get; set; }
+    public DbSet<Esthetician> Esthetician { get; set; }
+    public DbSet<Resources> Resources { get; set; }
+
     string? DBUser=Environment.GetEnvironmentVariable("DATABASE_USER");
     string? DBName=Environment.GetEnvironmentVariable("DATABASE_NAME");
     string? DBPassword=Environment.GetEnvironmentVariable("DATABASE_PASSWORD");
@@ -18,7 +21,7 @@ public class SalonContext : DbContext{
     {
         var folder = Environment.SpecialFolder.LocalApplicationData;
         var path = Environment.GetFolderPath(folder);
-        DbPath = System.IO.Path.Join(path, "rabberJackies.db");
+        // var DbPath = System.IO.Path.Join(path, "rabberJackies.db");
     }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder){
         optionsBuilder.UseNpgsql("Host="+DBHost+";Port="+DBPort+";Database="+DBName+";Username="+DBUser+";Password="+DBPassword);

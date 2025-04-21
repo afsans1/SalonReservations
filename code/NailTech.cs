@@ -2,50 +2,37 @@ using System.Data.Common;
 
 namespace code {
     public class NailTech : Esthetician {
-        public string NailPolishColour { get; set; }
-        public string Type { get; set; }
-        private int RedNailPolishUses;
-        private int GreenNailPolishUses;
-        private int BlueNailPolishUses;
-        public NailTech(String firstname, String lastname, String username, String password) : base(firstname, lastname, username, password) {
-            RedNailPolishUses = 0;
-            GreenNailPolishUses = 0;
-            BlueNailPolishUses = 0;
-        }
+        private String[] AllColours = {"Red Nail Polish", "Green Nail Polish", "Blue Nail Polish"};
+        private int[] NailPolishUses = {0, 0, 0}; // red, green, blue
+        public String Colour {get; set;}
+        
+        public NailTech(String firstname, String lastname, String username, String password) : base(firstname, lastname, username, password) {}
        
         public override void DoService() {
-            ResourceManager.UseResource("Sanitizing Wipes", 1);
+            ResourceManager.UseResource("Sanitizing Wipes", 2);
             ResourceManager.UseResource("Nail File", 1);
             
-            if (NailPolishColour == "RedNailPolish") {
-                RedNailPolishUses += 2;  
-                if (RedNailPolishUses >= 16) {
-                    ResourceManager.UseResource("RedNailPolish", 1);
-                    RedNailPolishUses = 0;
-                }
+            int index = Array.IndexOf(AllColours, Colour);
+            NailPolishUses[index] += 2;  // two coats per service!
+            if(NailPolishUses[index] >= 16) {
+                ResourceManager.UseResource(AllColours[index], 1);
+                NailPolishUses[index] = 0;
             }
-            else if (NailPolishColour == "GreenNailPolish") {
-                GreenNailPolishUses += 2;
-                if (GreenNailPolishUses >= 16) {
-                    ResourceManager.UseResource("GreenNailPolish", 1);
-                    GreenNailPolishUses = 0;
-                }
-            }
-            else if (NailPolishColour == "BlueNailPolish") {
-                BlueNailPolishUses += 2;
-                if (BlueNailPolishUses >= 16) {
-                    ResourceManager.UseResource("BlueNailPolish", 1);
-                    BlueNailPolishUses = 0;
-                }
-            }
+
+            Restock();
         }
 
         public override void Restock() {
-            ResourceManager.AddResource("Sanitizing Wipes", 30);
-            ResourceManager.AddResource("Nail File", 30);
-            ResourceManager.AddResource("RedNailPolish", 5);
-            ResourceManager.AddResource("GreenNailPolish", 5);
-            ResourceManager.AddResource("BlueNailPolish", 5);
+            if(ResourceManager.GetResource("Sanitizing Wipes").count <= 1)
+                ResourceManager.AddResource("Sanitizing Wipes", 20);
+            
+            if(ResourceManager.GetResource("Nail File").count <= 1)
+                ResourceManager.AddResource("Nail File", 10);
+
+            foreach(String colour in AllColours) {
+                if(ResourceManager.GetResource(colour).count <= 1)
+                    ResourceManager.AddResource(colour, 5);
+            }
         }
     }
 }
