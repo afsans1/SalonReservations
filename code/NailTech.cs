@@ -1,10 +1,13 @@
 using System.Data.Common;
+using System.Dynamic;
 
 namespace code {
     public class NailTech : Esthetician {
         private String[] AllColours = {"Red Nail Polish", "Green Nail Polish", "Blue Nail Polish"};
         private int[] NailPolishUses = {0, 0, 0}; // red, green, blue
+        private int AcrylicUses = 0;
         public String Colour {get; set;}
+        public String Type {get; set;}
         
         public NailTech(String firstname, String lastname, String username, String password) : base(firstname, lastname, username, password) {}
        
@@ -18,16 +21,23 @@ namespace code {
                 ResourceManager.UseResource(AllColours[index], 1);
                 NailPolishUses[index] = 0;
             }
-
+            if(Type.Equals("Acrylic")) {
+                AcrylicUses++;
+                if(AcrylicUses >= 100)
+                    ResourceManager.UseResource("Acrylic Powder", 1);
+            }
             Restock();
         }
 
         public override void Restock() {
             if(ResourceManager.GetResource("Sanitizing Wipes").count <= 1)
-                ResourceManager.AddResource("Sanitizing Wipes", 20);
+                ResourceManager.AddResource("Sanitizing Wipes", 40);
             
             if(ResourceManager.GetResource("Nail File").count <= 1)
-                ResourceManager.AddResource("Nail File", 10);
+                ResourceManager.AddResource("Nail File", 20);
+
+            if(ResourceManager.GetResource("Acrylic Powder").count <= 1)
+                ResourceManager.AddResource("Acrylic Powder", 1);
 
             foreach(String colour in AllColours) {
                 if(ResourceManager.GetResource(colour).count <= 1)
