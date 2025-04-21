@@ -8,6 +8,8 @@ namespace code {
         public Client Client{get;set;}
         public Esthetician Esthetician{get;set;}
         public String Detail{get;set;}
+
+        public BookedAppointment(){}
         
         public BookedAppointment(int Day, int Month, int Year,int Hour,Client Client,Esthetician Esthetician,String Detail ){
             if (Month>=1 && Month<=12){

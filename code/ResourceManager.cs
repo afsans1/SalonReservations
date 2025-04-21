@@ -13,7 +13,7 @@ namespace code {
             // wipes, nail files go down every time
             // lashes wispy: 25   bold: 50
             // lash glue
-
+        }
 
 
 
