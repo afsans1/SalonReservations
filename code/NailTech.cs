@@ -21,10 +21,12 @@ namespace code {
                 ResourceManager.UseResource(AllColours[index], 1);
                 NailPolishUses[index] = 0;
             }
-            if(Type.Equals("Acrylic")) {
+            if(Type == "Acrylic") {
                 AcrylicUses++;
-                if(AcrylicUses >= 100)
+                if(AcrylicUses >= 100) {
                     ResourceManager.UseResource("Acrylic Powder", 1);
+                    AcrylicUses = 0;
+                }
             }
             Restock();
         }

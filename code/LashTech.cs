@@ -1,15 +1,48 @@
 namespace code {
     public class LashTech : Esthetician {
-        // public Calendar Calendar;
+        private String[] AllTypes = {"Wispy Lashes", "Bold Lashes"};
+        private int[] LashUses = {0, 0}; // wispy, bold
+        private int GlueUses = 0;
+        public String Type {get; set;}
         public LashTech(String firstname, String lastname, String username, String password) : base(firstname, lastname, username, password) { }
         
         public override void DoService() {
-            ResourceManager.UseResource("Sanitizing Wipes", 1);
-            ResourceManager.UseResource("Lash Glue", 1);
+            ResourceManager.UseResource("Sanitizing Wipes", 2);
+            ResourceManager.UseResource("Eye Tape", 2);
+            
+            int index = Array.IndexOf(AllTypes, Type);
+            if(LashUses[index] >= 200) {
+                ResourceManager.UseResource(AllTypes[index], 1);
+                LashUses[index] = 0;
+            }
+            if(Type == "Wispy") {
+                LashUses[0] += 25;
+                GlueUses += 25;
+            } else if(Type == "Bold") {
+                LashUses[1] += 50;
+                GlueUses += 50;
+            }
+            if(GlueUses >= 100) {
+                ResourceManager.UseResource("Lash Glue", 1);
+                GlueUses = 0;
+            }
+            Restock();
         }
 
         public override void Restock() {
-            throw new NotImplementedException();
+            if (ResourceManager.GetResource("Sanitizing Wipes").count <= 1)
+                ResourceManager.AddResource("Sanitizing Wipes", 40);
+
+            if (ResourceManager.GetResource("Eye Tape").count <= 1)
+                ResourceManager.AddResource("Eye Tape", 40);
+
+            if (ResourceManager.GetResource("Lash Glue").count <= 1)
+                ResourceManager.AddResource("Lash Glue", 5);
+
+            foreach(String type in AllTypes) {
+                if(ResourceManager.GetResource(type).count <= 1)
+                    ResourceManager.AddResource(type, 3);
+            }
         }
     }
 }
