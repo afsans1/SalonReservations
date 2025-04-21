@@ -9,7 +9,7 @@ public class TestNailTech {
     [TestMethod]
     public void TestShowCalendar() {
         NailTech nailtech = new NailTech("Nail", "Tech", "username", "password");
-        Client client = new Client("Fname", "Lname", "username", "password", null);
+        Client client = new Client("Fname", "Lname", "username", "password", null, 0);
 
         BookedAppointment testappointment = new BookedAppointment(21, 5, 2025, 4, client, nailtech, "green acrylics");
         nailtech.Appointments.Add(testappointment);
@@ -21,7 +21,7 @@ public class TestNailTech {
     [TestMethod]
     public void TestModifyCalendar() {
         NailTech nailtech = new NailTech("Nail", "Tech", "username", "password");
-        Client client = new Client("Fname", "Lname", "username", "password", null);
+        Client client = new Client("Fname", "Lname", "username", "password", null, 0);
 
         nailtech.ModifyCalendar(19, 4, 2025, 12, client, "red acrylics");
         BookedAppointment newApt = nailtech.Appointments[0];
@@ -44,7 +44,7 @@ public class TestLashTech {
     [TestMethod]
     public void TestShowCalendar() {
         LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
-        Client client = new Client("Fname", "Lname", "username", "password", null);
+        Client client = new Client("Fname", "Lname", "username", "password", null, 0);
 
         BookedAppointment testappointment = new BookedAppointment(27, 9, 2025, 2, client, lashtech, "lash extensions");
         lashtech.Appointments.Add(testappointment);
@@ -56,7 +56,7 @@ public class TestLashTech {
     [TestMethod]
     public void TestModifyCalendar() {
         LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
-        Client client = new Client("Fname", "Lname", "username", "password", null);
+        Client client = new Client("Fname", "Lname", "username", "password", null, 0);
 
         lashtech.ModifyCalendar(13, 7, 2025, 5, client, "lash extensions");
         BookedAppointment newApt = lashtech.Appointments[0];
@@ -78,7 +78,7 @@ public class TestClient {
     [TestMethod]
     public void TestShowCalendar() {
         LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
-        Client client = new Client("Fname", "Lname", "username", "password", null);
+        Client client = new Client("Fname", "Lname", "username", "password", null, 0);
 
         BookedAppointment testappointment = new BookedAppointment(2, 10, 2025, 1, client, lashtech, "lash extensions");
         client.BookedAppointment = testappointment;
@@ -90,7 +90,7 @@ public class TestClient {
     [TestMethod]
     public void TestShowCalendarWhenNull() {
         LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
-        Client client = new Client("Fname", "Lname", "username", "password", null);
+        Client client = new Client("Fname", "Lname", "username", "password", null, 0);
 
         String expected = "You have no appointment scheduled!";
         Assert.AreEqual(expected, client.ShowCalendar());
