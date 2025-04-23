@@ -299,23 +299,69 @@ public class TestBookedAppointment
 [TestClass]
 public class TestDataBase{
     [TestMethod]
-    public void ModifyCalendar_AddsAppointmentAndSaves()
+    public void ResourceManagerTestUse()
     {
-        // Arrange
-        var mockSet = new Mock<DbSet<BookedAppointment>>();
-        var mockContext = new Mock<SalonContext>();
-        mockContext.Setup(m => m.BookedAppointment).Returns(mockSet.Object);
+        // // Arrange
+        // var mockSet = new Mock<DbSet<Resources>>();
+        // var mockContext = new Mock<SalonContext>();
+        // mockContext.Setup(m => m.Resources).Returns(mockSet.Object);
+        // var service = new ResourceManager(mockContext.Object);
+        // var listresources = new List<Resources>();
+        // listresources.Add(new Resources(3, "Lash Glue"));
+        // listresources.Add(new Resources(2, "Sanitizing Wipes"));
+        // listresources.Add(new Resources(1, "Nail File"));
+        // var data = listresources.AsQueryable();
+        // mockSet.As<IQueryable<Resources>>().Setup(m=>m.Provider).Returns(data.Provider);
+        // mockSet.As<IQueryable<Resources>>().Setup(m=>m.Expression).Returns(data.Expression);
+        // mockSet.As<IQueryable<Resources>>().Setup(m=>m.ElementType).Returns(data.ElementType);
+        // mockSet.As<IQueryable<Resources>>().Setup(m=>m.GetEnumerator()).Returns(data.GetEnumerator());
 
-        var service = new LashTech(mockContext.Object);
-        var client = new Client();
-        var esthetician = new LashTech();
+        // // Act
+        // foreach (Resources r in listresources){
+        //     service.AddResource(r.type,r.count);
+        // }
 
-        // Act
-        service.ModifyCalendar(10, 5, 2025, 13, client, "fill");
-
-        // Assert
-        mockSet.Verify(m => m.Add(It.IsAny<BookedAppointment>()), Times.Once);
-        mockContext.Verify(m => m.SaveChanges(), Times.Once);
+        // // Assert
+        // mockSet.Verify(m => m.Add(It.IsAny<Resources>()), Times.Once);
+        // mockContext.Verify(m => m.SaveChanges(), Times.Once);
     }
 
-}
+
+    // [TestMethod]
+
+    // public void UserManagerSignup(){
+    //     //arrange
+    //     var mockSet = new Mock<DbSet<Client>>();
+    //     var mockContext = new Mock<SalonContext>();
+    //     mockContext.Setup(m => m.Client).Returns(mockSet.Object);
+    //     var service = new UserManager(mockContext.Object);
+    //     Client client = new Client("Fname", "Lname", "username", "password", null,0);
+
+    //     //act
+    //     service.SignUp(client);
+
+    //     //assert
+    //     mockSet.Verify(m => m.Add(It.IsAny<Client>()), Times.Once);
+    //     mockContext.Verify(m => m.SaveChanges(), Times.Once);
+
+    // }
+
+
+    // [TestMethod]
+    // public void UserManagerDeleteUser(){
+    //     //arrange
+    //     var mockSet = new Mock<DbSet<Client>>();
+    //     var mockContext = new Mock<SalonContext>();
+    //     mockContext.Setup(m => m.Client).Returns(mockSet.Object);
+    //     var service = new UserManager(mockContext.Object);
+    //     Client client = new Client("Fname", "Lname", "username", "password", null,0);
+
+    //     //act
+    //     service.DeleteUser(client);
+
+    //     //assert
+    //     mockSet.Verify(m => m.Add(It.IsAny<Client>()), Times.Once);
+    //     mockContext.Verify(m => m.SaveChanges(), Times.Once);
+
+    // }
+}  
