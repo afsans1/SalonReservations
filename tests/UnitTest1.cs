@@ -1,22 +1,86 @@
 // namespace tests;
-// using code;
+using code;
+using Microsoft.EntityFrameworkCore;
+using Moq;
 
-// [TestClass]
-// public class TestNailTech {
+[TestClass]
+public class TestNailTech {
 
-//     //Test the DoService() -- check fields in database, tbd later
-
-<<<<<<< HEAD
     [TestMethod]
-    public void TestShowCalendar() {
-        NailTech nailtech = new NailTech("Nail", "Tech", "username", "password");
-        Client client = new Client("Fname", "Lname", "username", "password", null, 0);
-=======
-//     [TestMethod]
-//     public void TestShowCalendar() {
-//         NailTech nailtech = new NailTech("Nail", "Tech", "username", "password");
-//         Client client = new Client("Fname", "Lname", "username", "password", null);
->>>>>>> 2c01dc3c6196487f8a3706c80224cd86c32e30fc
+    public void TestDoService() {
+        var resourcesList = new List<Resources>();
+        resourcesList.Add(new Resources(12, "Sanitizing Wipes"));
+        resourcesList.Add(new Resources(12, "Nail File"));
+        resourcesList.Add(new Resources(12, "Red Nail Polish"));
+        resourcesList.Add(new Resources(12, "Green Nail Polish"));
+        resourcesList.Add(new Resources(12, "Blue Nail Polish"));
+        resourcesList.Add(new Resources(12, "Acrylic Powder"));
+
+        var data = resourcesList.AsQueryable();
+
+        var mockSet = new Mock<DbSet<Resources>>();
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Provider).Returns(data.Provider);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Expression).Returns(data.Expression);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.ElementType).Returns(data.ElementType);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.GetEnumerator()).Returns(data.GetEnumerator());
+
+        var mockContext = new Mock<SalonContext>();
+        mockContext.Setup(m => m.Resources).Returns(mockSet.Object);
+
+        var nailTech = new NailTech("Nail", "Tech", "username", "password", mockContext.Object);
+        nailTech.Colour = "Red Nail Polish";
+        nailTech.Type = "Acrylic";
+
+        nailTech.DoService();
+
+        // https://documentation.help/Moq/121DDFF0.htm
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+        Assert.AreEqual(10, resourcesList[0].count);
+        Assert.AreEqual(11, resourcesList[1].count);
+        Assert.AreEqual(12, resourcesList[2].count);
+        Assert.AreEqual(12, resourcesList[3].count);
+        Assert.AreEqual(12, resourcesList[4].count);
+        Assert.AreEqual(12, resourcesList[5].count);
+    }
+
+    [TestMethod]
+    public void TestRestock() {
+        var resourcesList = new List<Resources>();
+        resourcesList.Add(new Resources(1, "Sanitizing Wipes"));
+        resourcesList.Add(new Resources(1, "Nail File"));
+        resourcesList.Add(new Resources(1, "Red Nail Polish"));
+        resourcesList.Add(new Resources(1, "Green Nail Polish"));
+        resourcesList.Add(new Resources(1, "Blue Nail Polish"));
+        resourcesList.Add(new Resources(1, "Acrylic Powder"));
+
+        var data = resourcesList.AsQueryable();
+
+        var mockSet = new Mock<DbSet<Resources>>();
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Provider).Returns(data.Provider);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Expression).Returns(data.Expression);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.ElementType).Returns(data.ElementType);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.GetEnumerator()).Returns(data.GetEnumerator());
+
+        var mockContext = new Mock<SalonContext>();
+        mockContext.Setup(m => m.Resources).Returns(mockSet.Object);
+
+        var nailTech = new NailTech("Nail", "Tech", "username", "password", mockContext.Object);
+
+        nailTech.Restock();
+
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(6));
+        Assert.AreEqual(41, resourcesList[0].count);
+        Assert.AreEqual(21, resourcesList[1].count);
+        Assert.AreEqual(6, resourcesList[2].count);
+        Assert.AreEqual(6, resourcesList[3].count);
+        Assert.AreEqual(6, resourcesList[4].count);
+        Assert.AreEqual(2, resourcesList[5].count);
+    }
+
+    // [TestMethod]
+    // public void TestShowCalendar() {
+    //     NailTech nailtech = new NailTech("Nail", "Tech", "username", "password");
+    //     Client client = new Client("Fname", "Lname", "username", "password", null, 0);
 
 //         BookedAppointment testappointment = new BookedAppointment(21, 5, 2025, 4, client, nailtech, "green acrylics");
 //         nailtech.Appointments.Add(testappointment);
@@ -25,17 +89,10 @@
 //         Assert.AreEqual(expected, nailtech.ShowCalendar());
 //     }
 
-<<<<<<< HEAD
-    [TestMethod]
-    public void TestModifyCalendar() {
-        NailTech nailtech = new NailTech("Nail", "Tech", "username", "password");
-        Client client = new Client("Fname", "Lname", "username", "password", null, 0);
-=======
-//     [TestMethod]
-//     public void TestModifyCalendar() {
-//         NailTech nailtech = new NailTech("Nail", "Tech", "username", "password");
-//         Client client = new Client("Fname", "Lname", "username", "password", null);
->>>>>>> 2c01dc3c6196487f8a3706c80224cd86c32e30fc
+    // [TestMethod]
+    // public void TestModifyCalendar() {
+        // NailTech nailtech = new NailTech("Nail", "Tech", "username", "password");
+    //     Client client = new Client("Fname", "Lname", "username", "password", null, 0);
 
 //         nailtech.ModifyCalendar(19, 4, 2025, 12, client, "red acrylics");
 //         BookedAppointment newApt = nailtech.Appointments[0];
@@ -48,24 +105,17 @@
 //         Assert.AreEqual(nailtech, newApt.Esthetician);
 //         Assert.AreEqual("red acrylics", newApt.Detail);
 //     }
-// }
+}
 
 // [TestClass]
 // public class TestLashTech {
 
 //     //Test the DoService() -- check fields in database, tbd later
 
-<<<<<<< HEAD
-    [TestMethod]
-    public void TestShowCalendar() {
-        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
-        Client client = new Client("Fname", "Lname", "username", "password", null, 0);
-=======
-//     [TestMethod]
-//     public void TestShowCalendar() {
-//         LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
-//         Client client = new Client("Fname", "Lname", "username", "password", null);
->>>>>>> 2c01dc3c6196487f8a3706c80224cd86c32e30fc
+    // [TestMethod]
+    // public void TestShowCalendar() {
+    //     LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
+    //     Client client = new Client("Fname", "Lname", "username", "password", null, 0);
 
 //         BookedAppointment testappointment = new BookedAppointment(27, 9, 2025, 2, client, lashtech, "lash extensions");
 //         lashtech.Appointments.Add(testappointment);
@@ -74,17 +124,10 @@
 //         Assert.AreEqual(expected, lashtech.ShowCalendar());
 //     }
 
-<<<<<<< HEAD
-    [TestMethod]
-    public void TestModifyCalendar() {
-        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
-        Client client = new Client("Fname", "Lname", "username", "password", null, 0);
-=======
-//     [TestMethod]
-//     public void TestModifyCalendar() {
-//         LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
-//         Client client = new Client("Fname", "Lname", "username", "password", null);
->>>>>>> 2c01dc3c6196487f8a3706c80224cd86c32e30fc
+    // [TestMethod]
+    // public void TestModifyCalendar() {
+    //     LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
+    //     Client client = new Client("Fname", "Lname", "username", "password", null, 0);
 
 //         lashtech.ModifyCalendar(13, 7, 2025, 5, client, "lash extensions");
 //         BookedAppointment newApt = lashtech.Appointments[0];
@@ -103,17 +146,10 @@
 // [TestClass]
 // public class TestClient {
 
-<<<<<<< HEAD
-    [TestMethod]
-    public void TestShowCalendar() {
-        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
-        Client client = new Client("Fname", "Lname", "username", "password", null, 0);
-=======
-//     [TestMethod]
-//     public void TestShowCalendar() {
-//         LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
-//         Client client = new Client("Fname", "Lname", "username", "password", null);
->>>>>>> 2c01dc3c6196487f8a3706c80224cd86c32e30fc
+    // [TestMethod]
+    // public void TestShowCalendar() {
+    //     LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
+    //     Client client = new Client("Fname", "Lname", "username", "password", null, 0);
 
 //         BookedAppointment testappointment = new BookedAppointment(2, 10, 2025, 1, client, lashtech, "lash extensions");
 //         client.BookedAppointment = testappointment;
@@ -122,17 +158,10 @@
 //         Assert.AreEqual(expected, client.ShowCalendar());
 //     }
 
-<<<<<<< HEAD
-    [TestMethod]
-    public void TestShowCalendarWhenNull() {
-        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
-        Client client = new Client("Fname", "Lname", "username", "password", null, 0);
-=======
-//     [TestMethod]
-//     public void TestShowCalendarWhenNull() {
-//         LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
-//         Client client = new Client("Fname", "Lname", "username", "password", null);
->>>>>>> 2c01dc3c6196487f8a3706c80224cd86c32e30fc
+    // [TestMethod]
+    // public void TestShowCalendarWhenNull() {
+    //     LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
+    //     Client client = new Client("Fname", "Lname", "username", "password", null, 0);
 
 //         String expected = "You have no appointment scheduled!";
 //         Assert.AreEqual(expected, client.ShowCalendar());

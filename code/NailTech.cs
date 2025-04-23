@@ -9,7 +9,7 @@ namespace code {
         public String Colour {get; set;}
         public String Type {get; set;}
         
-        public NailTech(String firstname, String lastname, String username, String password) : base(firstname, lastname, username, password) {}
+        public NailTech(String firstname, String lastname, String username, String password, SalonContext context) : base(firstname, lastname, username, password, context) {}
        
         public override void DoService() {
             ResourceManager.UseResource("Sanitizing Wipes", 2);
@@ -18,13 +18,13 @@ namespace code {
             int index = Array.IndexOf(AllColours, Colour);
             NailPolishUses[index] += 2;  // two coats per service!
             if(NailPolishUses[index] >= 16) {
-                ResourceManager.UseResource(AllColours[index], 1);
+                ResourceManager.UseResource(AllColours[index], 1); // only goes down in the db after 16 uses
                 NailPolishUses[index] = 0;
             }
             if(Type == "Acrylic") {
                 AcrylicUses++;
                 if(AcrylicUses >= 100) {
-                    ResourceManager.UseResource("Acrylic Powder", 1);
+                    ResourceManager.UseResource("Acrylic Powder", 1); // only goes down in the db after 100 uses
                     AcrylicUses = 0;
                 }
             }

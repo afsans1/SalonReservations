@@ -4,7 +4,7 @@ namespace code {
         private int[] LashUses = {0, 0}; // wispy, bold
         private int GlueUses = 0;
         public String Type {get; set;}
-        public LashTech(String firstname, String lastname, String username, String password) : base(firstname, lastname, username, password) { }
+        public LashTech(String firstname, String lastname, String username, String password, SalonContext context) : base(firstname, lastname, username, password, context) { }
         
         public override void DoService() {
             ResourceManager.UseResource("Sanitizing Wipes", 2);
@@ -12,7 +12,7 @@ namespace code {
             
             int index = Array.IndexOf(AllTypes, Type);
             if(LashUses[index] >= 200) {
-                ResourceManager.UseResource(AllTypes[index], 1);
+                ResourceManager.UseResource(AllTypes[index], 1); // only goes down in the db after 200 uses
                 LashUses[index] = 0;
             }
             if(Type == "Wispy") {
@@ -23,7 +23,7 @@ namespace code {
                 GlueUses += 50;
             }
             if(GlueUses >= 100) {
-                ResourceManager.UseResource("Lash Glue", 1);
+                ResourceManager.UseResource("Lash Glue", 1); // only goes down in the db after 100 uses
                 GlueUses = 0;
             }
             Restock();

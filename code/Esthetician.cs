@@ -4,13 +4,13 @@ namespace code {
         // public Calendar Calendar;
 
         public List<BookedAppointment>? Appointments {get; set;}
-        public ResourceManager ResourceManager {get;}
+        public ResourceManager ResourceManager {get; set;}
 
         public Esthetician() {}
 
-        public Esthetician(String firstname, String lastname, String username, String password) : base(firstname, lastname, username, password) {
+        public Esthetician(String firstname, String lastname, String username, String password, SalonContext context) : base(firstname, lastname, username, password) {
             this.Appointments = new List<BookedAppointment>();
-            this.ResourceManager = new ResourceManager();
+            this.ResourceManager = new ResourceManager(context);
         }
 
         public abstract void DoService();

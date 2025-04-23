@@ -1,10 +1,10 @@
 namespace code {
     public class ResourceManager {
 
-        private SalonContext Db {get; set;}
+        private SalonContext _context;
 
-        public ResourceManager() {
-            Db = new SalonContext();
+        public ResourceManager(SalonContext context) {
+            _context = context;
         }
 
         public void UseResource(String item, int quantity) {
@@ -12,17 +12,17 @@ namespace code {
             resource.count -= quantity;
             if (resource.count < 0) 
                 resource.count = 0;
-            Db.SaveChanges();
+            _context.SaveChanges();
         }
 
         public void AddResource(String item, int quantity) {
             var resource = GetResource(item);
             resource.count += quantity;
-            Db.SaveChanges();
+            _context.SaveChanges();
         }
 
         public Resources GetResource(String item) {
-            var resource = Db.Resources
+            var resource = _context.Resources
                 .Where(r => r.type.Equals(item))
                 .FirstOrDefault();
 
