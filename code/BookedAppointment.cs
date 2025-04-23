@@ -1,6 +1,9 @@
 namespace code {
     public class BookedAppointment{
-        public int ID{get;set;}
+        public int ID { get; set; }
+        public int ClientId { get; set; }
+        public int EstheticianId { get; set; }
+
         public int Day{get;set;}
         public int Month{get;set;}
         public int Year{get;set;}
@@ -8,6 +11,12 @@ namespace code {
         public Client Client{get;set;}
         public Esthetician Esthetician{get;set;}
         public String Detail{get;set;}
+
+        private SalonContext _context;
+
+        public BookedAppointment(SalonContext context){
+            _context = context;
+        }
 
         public BookedAppointment(){}
         

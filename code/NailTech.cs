@@ -3,11 +3,18 @@ using System.Dynamic;
 
 namespace code {
     public class NailTech : Esthetician {
+        public int ID{get;set;}
+        public string FirstName{get;set;}
+        public string LastName{get;set;}
+        public string Username{get;set;}
+        public string Password{get;set;}
         private String[] AllColours = {"Red Nail Polish", "Green Nail Polish", "Blue Nail Polish"};
         private int[] NailPolishUses = {0, 0, 0}; // red, green, blue
         private int AcrylicUses = 0;
         public String Colour {get; set;}
         public String Type {get; set;}
+
+        public NailTech() {}
         
         public NailTech(String firstname, String lastname, String username, String password, SalonContext context) : base(firstname, lastname, username, password, context) {}
        

@@ -1,11 +1,19 @@
 namespace code {
     public class LashTech : Esthetician {
+        public int ID{get;set;}
+        public string FirstName{get;set;}
+        public string LastName{get;set;}
+        public string Username{get;set;}
+        public string Password{get;set;}
         private String[] AllTypes = {"Wispy Lashes", "Bold Lashes"};
         private int[] LashUses = {0, 0}; // wispy, bold
         private int GlueUses = 0;
         public String Type {get; set;}
+
+        public LashTech(){}
+
         public LashTech(String firstname, String lastname, String username, String password, SalonContext context) : base(firstname, lastname, username, password, context) { }
-        
+
         public override void DoService() {
             ResourceManager.UseResource("Sanitizing Wipes", 2);
             ResourceManager.UseResource("Eye Tape", 2);
