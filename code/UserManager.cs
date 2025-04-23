@@ -7,6 +7,10 @@ namespace code
 
         public SalonContext db {get;set;}
 
+        public UserManager(SalonContext context) {
+            db = context;
+        }
+
         public UserManager(){
             db = new SalonContext();
         }

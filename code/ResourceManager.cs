@@ -1,21 +1,33 @@
 namespace code {
     public class ResourceManager {
 
-        public SalonContext db {get;set;}
+        private SalonContext _context;
 
-        public ResourceManager(){
-            db = new SalonContext();
+        public ResourceManager(SalonContext context) {
+            _context = context;
         }
 
-        public void UseResource(String item) {
-
-            // nail polish down after 15 uses
-            // wipes, nail files go down every time
-            // lashes wispy: 25   bold: 50
-            // lash glue
+        public void UseResource(String item, int quantity) {
+            var resource = GetResource(item);
+            resource.count -= quantity;
+            if (resource.count < 0) 
+                resource.count = 0;
+            _context.SaveChanges();
         }
 
+        public void AddResource(String item, int quantity) {
+            var resource = GetResource(item);
+            resource.count += quantity;
+            _context.SaveChanges();
+        }
 
+        public Resources GetResource(String item) {
+            var resource = _context.Resources
+                .Where(r => r.type.Equals(item))
+                .FirstOrDefault();
+
+            return resource;
+        }
 
     }
 }

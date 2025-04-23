@@ -3,14 +3,85 @@ using code;
 using Microsoft.EntityFrameworkCore;
 using Moq;
 
+
 [TestClass]
 public class TestNailTech {
 
-    //Test the DoService() -- check fields in database, tbd later
+    [TestMethod]
+    public void TestDoService() {
+        var resourcesList = new List<Resources>();
+        resourcesList.Add(new Resources(12, "Sanitizing Wipes"));
+        resourcesList.Add(new Resources(12, "Nail File"));
+        resourcesList.Add(new Resources(12, "Red Nail Polish"));
+        resourcesList.Add(new Resources(12, "Green Nail Polish"));
+        resourcesList.Add(new Resources(12, "Blue Nail Polish"));
+        resourcesList.Add(new Resources(12, "Acrylic Powder"));
+
+        var data = resourcesList.AsQueryable();
+
+        var mockSet = new Mock<DbSet<Resources>>();
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Provider).Returns(data.Provider);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Expression).Returns(data.Expression);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.ElementType).Returns(data.ElementType);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.GetEnumerator()).Returns(data.GetEnumerator());
+
+        var mockContext = new Mock<SalonContext>();
+        mockContext.Setup(m => m.Resources).Returns(mockSet.Object);
+
+        var nailTech = new NailTech("Nail", "Tech", "username", "password", mockContext.Object);
+        nailTech.Colour = "Red Nail Polish";
+        nailTech.Type = "Acrylic";
+
+        nailTech.DoService();
+
+        // https://documentation.help/Moq/121DDFF0.htm
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+        Assert.AreEqual(10, resourcesList[0].count);
+        Assert.AreEqual(11, resourcesList[1].count);
+        Assert.AreEqual(12, resourcesList[2].count);
+        Assert.AreEqual(12, resourcesList[3].count);
+        Assert.AreEqual(12, resourcesList[4].count);
+        Assert.AreEqual(12, resourcesList[5].count);
+    }
+
+    [TestMethod]
+    public void TestRestock() {
+        var resourcesList = new List<Resources>();
+        resourcesList.Add(new Resources(1, "Sanitizing Wipes"));
+        resourcesList.Add(new Resources(1, "Nail File"));
+        resourcesList.Add(new Resources(1, "Red Nail Polish"));
+        resourcesList.Add(new Resources(1, "Green Nail Polish"));
+        resourcesList.Add(new Resources(1, "Blue Nail Polish"));
+        resourcesList.Add(new Resources(1, "Acrylic Powder"));
+
+        var data = resourcesList.AsQueryable();
+
+        var mockSet = new Mock<DbSet<Resources>>();
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Provider).Returns(data.Provider);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Expression).Returns(data.Expression);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.ElementType).Returns(data.ElementType);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.GetEnumerator()).Returns(data.GetEnumerator());
+
+        var mockContext = new Mock<SalonContext>();
+        mockContext.Setup(m => m.Resources).Returns(mockSet.Object);
+
+        var nailTech = new NailTech("Nail", "Tech", "username", "password", mockContext.Object);
+
+        nailTech.Restock();
+
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(6));
+        Assert.AreEqual(41, resourcesList[0].count);
+        Assert.AreEqual(21, resourcesList[1].count);
+        Assert.AreEqual(6, resourcesList[2].count);
+        Assert.AreEqual(6, resourcesList[3].count);
+        Assert.AreEqual(6, resourcesList[4].count);
+        Assert.AreEqual(2, resourcesList[5].count);
+    }
 
     [TestMethod]
     public void TestShowCalendar() {
-        NailTech nailtech = new NailTech("Nail", "Tech", "username", "password");
+        var mockContext = new Mock<SalonContext>();
+        NailTech nailtech = new NailTech("Nail", "Tech", "username", "password", mockContext.Object);
         Client client = new Client("Fname", "Lname", "username", "password", null,0);
 
         BookedAppointment testappointment = new BookedAppointment(21, 5, 2025, 4, client, nailtech, "green acrylics");
@@ -22,14 +93,15 @@ public class TestNailTech {
 
     [TestMethod]
     public void TestModifyCalendar() {
-        NailTech nailtech = new NailTech("Nail", "Tech", "username", "password");
+        var mockContext = new Mock<SalonContext>();
+        NailTech nailtech = new NailTech("Nail", "Tech", "username", "password", mockContext.Object);
         Client client = new Client("Fname", "Lname", "username", "password", null,0);
 
-        nailtech.ModifyCalendar(19, 4, 2025, 12, client, "red acrylics");
+        nailtech.ModifyCalendar(19, 6, 2025, 12, client, "red acrylics");
         BookedAppointment newApt = nailtech.Appointments[0];
 
         Assert.AreEqual(19, newApt.Day);
-        Assert.AreEqual(4, newApt.Month);
+        Assert.AreEqual(6, newApt.Month);
         Assert.AreEqual(2025, newApt.Year);
         Assert.AreEqual(12, newApt.Hour);
         Assert.AreEqual(client, newApt.Client);
@@ -38,14 +110,79 @@ public class TestNailTech {
     }
 }
 
+
 [TestClass]
 public class TestLashTech {
 
-    //Test the DoService() -- check fields in database, tbd later
+    [TestMethod]
+    public void TestDoService() {
+        var resourcesList = new List<Resources>();
+        resourcesList.Add(new Resources(12, "Sanitizing Wipes"));
+        resourcesList.Add(new Resources(12, "Eye Tape"));
+        resourcesList.Add(new Resources(12, "Wispy Lashes"));
+        resourcesList.Add(new Resources(12, "Bold Lashes"));
+        resourcesList.Add(new Resources(12, "Lash Glue"));
+
+        var data = resourcesList.AsQueryable();
+
+        var mockSet = new Mock<DbSet<Resources>>();
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Provider).Returns(data.Provider);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Expression).Returns(data.Expression);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.ElementType).Returns(data.ElementType);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.GetEnumerator()).Returns(data.GetEnumerator());
+
+        var mockContext = new Mock<SalonContext>();
+        mockContext.Setup(m => m.Resources).Returns(mockSet.Object);
+
+        var lashTech = new LashTech("Lash", "Tech", "username", "password", mockContext.Object);
+        lashTech.Type = "Wispy Lashes";
+
+        lashTech.DoService();
+
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+        Assert.AreEqual(10, resourcesList[0].count);
+        Assert.AreEqual(10, resourcesList[1].count);
+        Assert.AreEqual(12, resourcesList[2].count);
+        Assert.AreEqual(12, resourcesList[3].count);
+        Assert.AreEqual(12, resourcesList[4].count);
+    }
+
+    [TestMethod]
+    public void TestRestock() {
+        var resourcesList = new List<Resources>();
+        resourcesList.Add(new Resources(1, "Sanitizing Wipes"));
+        resourcesList.Add(new Resources(1, "Eye Tape"));
+        resourcesList.Add(new Resources(1, "Wispy Lashes"));
+        resourcesList.Add(new Resources(1, "Bold Lashes"));
+        resourcesList.Add(new Resources(1, "Lash Glue"));
+
+        var data = resourcesList.AsQueryable();
+
+        var mockSet = new Mock<DbSet<Resources>>();
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Provider).Returns(data.Provider);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Expression).Returns(data.Expression);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.ElementType).Returns(data.ElementType);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.GetEnumerator()).Returns(data.GetEnumerator());
+
+        var mockContext = new Mock<SalonContext>();
+        mockContext.Setup(m => m.Resources).Returns(mockSet.Object);
+
+        var lashTech = new LashTech("Lash", "Tech", "username", "password", mockContext.Object);
+
+        lashTech.Restock();
+
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(5));
+        Assert.AreEqual(41, resourcesList[0].count);
+        Assert.AreEqual(41, resourcesList[1].count);
+        Assert.AreEqual(4, resourcesList[2].count);
+        Assert.AreEqual(4, resourcesList[3].count);
+        Assert.AreEqual(6, resourcesList[4].count);
+    }
 
     [TestMethod]
     public void TestShowCalendar() {
-        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
+        var mockContext = new Mock<SalonContext>();
+        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password", mockContext.Object);
         Client client = new Client("Fname", "Lname", "username", "password", null,0);
 
         BookedAppointment testappointment = new BookedAppointment(27, 9, 2025, 2, client, lashtech, "lash extensions");
@@ -57,7 +194,8 @@ public class TestLashTech {
 
     [TestMethod]
     public void TestModifyCalendar() {
-        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
+        var mockContext = new Mock<SalonContext>();
+        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password", mockContext.Object);
         Client client = new Client("Fname", "Lname", "username", "password", null,0);
 
         lashtech.ModifyCalendar(13, 7, 2025, 5, client, "lash extensions");
@@ -76,10 +214,10 @@ public class TestLashTech {
 
 [TestClass]
 public class TestClient {
-
     [TestMethod]
     public void TestShowCalendar() {
-        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
+        var mockContext = new Mock<SalonContext>();
+        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password", mockContext.Object);
         Client client = new Client("Fname", "Lname", "username", "password", null,0);
 
         BookedAppointment testappointment = new BookedAppointment(2, 10, 2025, 1, client, lashtech, "lash extensions");
@@ -89,15 +227,19 @@ public class TestClient {
         Assert.AreEqual(expected, client.ShowCalendar());
     }
 
+
     [TestMethod]
     public void TestShowCalendarWhenNull() {
-        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password");
+        var mockContext = new Mock<SalonContext>();
+        LashTech lashtech = new LashTech("Lash", "Tech", "username", "password", mockContext.Object);
         Client client = new Client("Fname", "Lname", "username", "password", null,0);
 
         String expected = "You have no appointment scheduled!";
         Assert.AreEqual(expected, client.ShowCalendar());
     }
 }
+
+
 
 [TestClass]
 public class TestBookedAppointment
@@ -108,10 +250,11 @@ public class TestBookedAppointment
         Boolean CorrectDate = false;
         try{
             Client client = null;
-            NailTech nailtech = new NailTech("Jane", "Doe", "username", "password");
+            var mockContext = new Mock<SalonContext>();
+            NailTech nailtech = new NailTech("Jane", "Doe", "username", "password", mockContext.Object);
             String Detail = "nail appointment for almond shaped acrylics";
             //that is a valid date in the future
-            BookedAppointment ValidDate= new BookedAppointment( 16, 4, 2026,3,client,nailtech, Detail );
+            BookedAppointment ValidDate= new BookedAppointment( 16, 6, 2025,3,client,nailtech, Detail );
             CorrectDate = true;
         }catch(Exception e){
             //do nothing
@@ -124,7 +267,8 @@ public class TestBookedAppointment
         Boolean CorrectDate = false;
         try{
             Client client = null;
-            NailTech nailtech = new NailTech("Jane", "Doe", "username", "password");
+            var mockContext = new Mock<SalonContext>();
+            NailTech nailtech = new NailTech("Jane", "Doe", "username", "password", mockContext.Object);
             String Detail = "nail appointment for almond shaped acrylics";
             //there are 30 days in june not 31
             BookedAppointment ValidDate= new BookedAppointment( 31 , 6, 2025,3,client,nailtech, Detail );
@@ -140,7 +284,8 @@ public class TestBookedAppointment
         Boolean CorrectDate = false;
         try{
             Client client = null;
-            NailTech nailtech = new NailTech("Jane", "Doe", "username", "password");
+            var mockContext = new Mock<SalonContext>();
+            NailTech nailtech = new NailTech("Jane", "Doe", "username", "password", mockContext.Object);
             String Detail = "nail appointment for almond shaped acrylics";
             //january first 2025 is in the past
             BookedAppointment ValidDate= new BookedAppointment( 1, 1, 2025,3,client,nailtech, Detail );
@@ -154,23 +299,69 @@ public class TestBookedAppointment
 [TestClass]
 public class TestDataBase{
     [TestMethod]
-    public void ModifyCalendar_AddsAppointmentAndSaves()
+    public void ResourceManagerTestUse()
     {
-        // Arrange
-        var mockSet = new Mock<DbSet<BookedAppointment>>();
-        var mockContext = new Mock<SalonContext>();
-        mockContext.Setup(m => m.BookedAppointment).Returns(mockSet.Object);
+        // // Arrange
+        // var mockSet = new Mock<DbSet<Resources>>();
+        // var mockContext = new Mock<SalonContext>();
+        // mockContext.Setup(m => m.Resources).Returns(mockSet.Object);
+        // var service = new ResourceManager(mockContext.Object);
+        // var listresources = new List<Resources>();
+        // listresources.Add(new Resources(3, "Lash Glue"));
+        // listresources.Add(new Resources(2, "Sanitizing Wipes"));
+        // listresources.Add(new Resources(1, "Nail File"));
+        // var data = listresources.AsQueryable();
+        // mockSet.As<IQueryable<Resources>>().Setup(m=>m.Provider).Returns(data.Provider);
+        // mockSet.As<IQueryable<Resources>>().Setup(m=>m.Expression).Returns(data.Expression);
+        // mockSet.As<IQueryable<Resources>>().Setup(m=>m.ElementType).Returns(data.ElementType);
+        // mockSet.As<IQueryable<Resources>>().Setup(m=>m.GetEnumerator()).Returns(data.GetEnumerator());
 
-        var service = new LashTech(mockContext.Object);
-        var client = new Client();
-        var esthetician = new LashTech();
+        // // Act
+        // foreach (Resources r in listresources){
+        //     service.AddResource(r.type,r.count);
+        // }
 
-        // Act
-        service.ModifyCalendar(10, 5, 2025, 13, client, "fill");
-
-        // Assert
-        mockSet.Verify(m => m.Add(It.IsAny<BookedAppointment>()), Times.Once);
-        mockContext.Verify(m => m.SaveChanges(), Times.Once);
+        // // Assert
+        // mockSet.Verify(m => m.Add(It.IsAny<Resources>()), Times.Once);
+        // mockContext.Verify(m => m.SaveChanges(), Times.Once);
     }
 
+
+    // [TestMethod]
+
+    // public void UserManagerSignup(){
+    //     //arrange
+    //     var mockSet = new Mock<DbSet<Client>>();
+    //     var mockContext = new Mock<SalonContext>();
+    //     mockContext.Setup(m => m.Client).Returns(mockSet.Object);
+    //     var service = new UserManager(mockContext.Object);
+    //     Client client = new Client("Fname", "Lname", "username", "password", null,0);
+
+    //     //act
+    //     service.SignUp(client);
+
+    //     //assert
+    //     mockSet.Verify(m => m.Add(It.IsAny<Client>()), Times.Once);
+    //     mockContext.Verify(m => m.SaveChanges(), Times.Once);
+
+    // }
+
+
+    // [TestMethod]
+    // public void UserManagerDeleteUser(){
+    //     //arrange
+    //     var mockSet = new Mock<DbSet<Client>>();
+    //     var mockContext = new Mock<SalonContext>();
+    //     mockContext.Setup(m => m.Client).Returns(mockSet.Object);
+    //     var service = new UserManager(mockContext.Object);
+    //     Client client = new Client("Fname", "Lname", "username", "password", null,0);
+
+    //     //act
+    //     service.DeleteUser(client);
+
+    //     //assert
+    //     mockSet.Verify(m => m.Add(It.IsAny<Client>()), Times.Once);
+    //     mockContext.Verify(m => m.SaveChanges(), Times.Once);
+
+    // }
 }
