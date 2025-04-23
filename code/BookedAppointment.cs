@@ -1,6 +1,9 @@
 namespace code {
     public class BookedAppointment{
-        public int ID{get;set;}
+        public int ID { get; set; }
+        public int ClientId { get; set; }
+        public int EstheticianId { get; set; }
+
         public int Day{get;set;}
         public int Month{get;set;}
         public int Year{get;set;}

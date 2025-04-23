@@ -1,5 +1,6 @@
 namespace code {
     public class Resources {
+        public int ID{get;set;}
         public int count {get; set;}
         public String type {get; set;}
 

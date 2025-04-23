@@ -2,6 +2,7 @@ namespace code {
     public abstract class User {
         //Fetch api for calendar
         // public Calendar Calendar;
+        public int ID {get;set;}
         public String FirstName {get; set;}
         public String LastName {get; set;}
         public String Username {get; set;}

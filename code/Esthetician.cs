@@ -2,7 +2,7 @@ namespace code {
     public abstract class Esthetician : User {
         // public SanitizingWipes SanitizingWipes;
         // public Calendar Calendar;
-
+        public int ID{get;set;}
         public List<BookedAppointment>? Appointments {get; set;}
         public ResourceManager ResourceManager {get;}
 
