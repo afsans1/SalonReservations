@@ -15,10 +15,10 @@ namespace code {
                 ResourceManager.UseResource(AllTypes[index], 1); // only goes down in the db after 200 uses
                 LashUses[index] = 0;
             }
-            if(Type == "Wispy") {
+            if(Type == "Wispy Lashes") {
                 LashUses[0] += 25;
                 GlueUses += 25;
-            } else if(Type == "Bold") {
+            } else if(Type == "Bold Lashes") {
                 LashUses[1] += 50;
                 GlueUses += 50;
             }

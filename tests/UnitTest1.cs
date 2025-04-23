@@ -1,4 +1,4 @@
-// namespace tests;
+namespace tests;
 using code;
 using Microsoft.EntityFrameworkCore;
 using Moq;
@@ -107,10 +107,73 @@ public class TestNailTech {
 //     }
 }
 
-// [TestClass]
-// public class TestLashTech {
+[TestClass]
+public class TestLashTech {
 
-//     //Test the DoService() -- check fields in database, tbd later
+    [TestMethod]
+    public void TestDoService() {
+        var resourcesList = new List<Resources>();
+        resourcesList.Add(new Resources(12, "Sanitizing Wipes"));
+        resourcesList.Add(new Resources(12, "Eye Tape"));
+        resourcesList.Add(new Resources(12, "Wispy Lashes"));
+        resourcesList.Add(new Resources(12, "Bold Lashes"));
+        resourcesList.Add(new Resources(12, "Lash Glue"));
+
+        var data = resourcesList.AsQueryable();
+
+        var mockSet = new Mock<DbSet<Resources>>();
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Provider).Returns(data.Provider);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Expression).Returns(data.Expression);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.ElementType).Returns(data.ElementType);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.GetEnumerator()).Returns(data.GetEnumerator());
+
+        var mockContext = new Mock<SalonContext>();
+        mockContext.Setup(m => m.Resources).Returns(mockSet.Object);
+
+        var lashTech = new LashTech("Lash", "Tech", "username", "password", mockContext.Object);
+        lashTech.Type = "Wispy Lashes";
+
+        lashTech.DoService();
+
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
+        Assert.AreEqual(10, resourcesList[0].count);
+        Assert.AreEqual(10, resourcesList[1].count);
+        Assert.AreEqual(12, resourcesList[2].count);
+        Assert.AreEqual(12, resourcesList[3].count);
+        Assert.AreEqual(12, resourcesList[4].count);
+    }
+
+    [TestMethod]
+    public void TestRestock() {
+        var resourcesList = new List<Resources>();
+        resourcesList.Add(new Resources(1, "Sanitizing Wipes"));
+        resourcesList.Add(new Resources(1, "Eye Tape"));
+        resourcesList.Add(new Resources(1, "Wispy Lashes"));
+        resourcesList.Add(new Resources(1, "Bold Lashes"));
+        resourcesList.Add(new Resources(1, "Lash Glue"));
+
+        var data = resourcesList.AsQueryable();
+
+        var mockSet = new Mock<DbSet<Resources>>();
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Provider).Returns(data.Provider);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.Expression).Returns(data.Expression);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.ElementType).Returns(data.ElementType);
+        mockSet.As<IQueryable<Resources>>().Setup(m => m.GetEnumerator()).Returns(data.GetEnumerator());
+
+        var mockContext = new Mock<SalonContext>();
+        mockContext.Setup(m => m.Resources).Returns(mockSet.Object);
+
+        var lashTech = new LashTech("Lash", "Tech", "username", "password", mockContext.Object);
+
+        lashTech.Restock();
+
+        mockContext.Verify(m => m.SaveChanges(), Times.Exactly(5));
+        Assert.AreEqual(41, resourcesList[0].count);
+        Assert.AreEqual(41, resourcesList[1].count);
+        Assert.AreEqual(4, resourcesList[2].count);
+        Assert.AreEqual(4, resourcesList[3].count);
+        Assert.AreEqual(6, resourcesList[4].count);
+    }
 
     // [TestMethod]
     // public void TestShowCalendar() {
@@ -140,7 +203,7 @@ public class TestNailTech {
 //         Assert.AreEqual(lashtech, newApt.Esthetician);
 //         Assert.AreEqual("lash extensions", newApt.Detail);
 //     }
-// }
+}
 
 
 // [TestClass]
