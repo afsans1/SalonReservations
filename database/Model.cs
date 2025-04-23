@@ -7,8 +7,8 @@ using System.Collections.Generic;
 
 public class SalonContext : DbContext
 {
-    public DbSet<BookedAppointment> BookedAppointment { get; set; }
-    public DbSet<Client> Client { get; set; }
+    public virtual DbSet<BookedAppointment> BookedAppointment { get; set; }
+    public virtual DbSet<Client> Client { get; set; }
     public DbSet<Esthetician> Esthetician { get; set; }
     public DbSet<Resources> Resources { get; set; }
 

@@ -10,6 +10,12 @@ namespace code {
         public String Password {get; set;}
         public UserManager Manager {get;}
 
+        private SalonContext _context;
+
+        public User(SalonContext context){
+            _context = context;
+        }
+
         public User() {}
         public User(String firstname, String lastname, String username, String password) {
             this.FirstName = firstname;

@@ -12,6 +12,12 @@ namespace code {
         public Esthetician Esthetician{get;set;}
         public String Detail{get;set;}
 
+        private SalonContext _context;
+
+        public BookedAppointment(SalonContext context){
+            _context = context;
+        }
+
         public BookedAppointment(){}
         
         public BookedAppointment(int Day, int Month, int Year,int Hour,Client Client,Esthetician Esthetician,String Detail ){
