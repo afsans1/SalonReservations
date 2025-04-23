@@ -8,6 +8,12 @@ namespace code {
         public string LastName{get;set;}
         public string Username{get;set;}
         public string Password{get;set;}
+
+        private SalonContext _context;
+
+        public NailTech(SalonContext context){
+            _context = context;
+        }
         private String[] AllColours = {"Red Nail Polish", "Green Nail Polish", "Blue Nail Polish"};
         private int[] NailPolishUses = {0, 0, 0}; // red, green, blue
         private int AcrylicUses = 0;

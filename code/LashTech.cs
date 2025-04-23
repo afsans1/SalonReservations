@@ -5,6 +5,12 @@ namespace code {
         public string LastName{get;set;}
         public string Username{get;set;}
         public string Password{get;set;}
+
+        private SalonContext _context;
+
+        public LashTech(SalonContext context){
+            _context = context;
+        }
         private String[] AllTypes = {"Wispy Lashes", "Bold Lashes"};
         private int[] LashUses = {0, 0}; // wispy, bold
         private int GlueUses = 0;
