@@ -9,6 +9,12 @@ namespace code {
         public string LastName{get;set;}
         public string Username{get;set;}
         public string Password{get;set;}
+
+        private SalonContext _context;
+
+        public NailTech(SalonContext context){
+            _context = context;
+        }
         public NailTech(){}
         public NailTech(String firstname, String lastname, String username, String password) : base(firstname, lastname, username, password) { }
        

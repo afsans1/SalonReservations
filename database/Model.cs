@@ -7,9 +7,9 @@ using System.Collections.Generic;
 
 public class SalonContext : DbContext
 {
-    public virtual DbSet<BookedAppointment> BookedAppointment { get; set; }
+    public DbSet<BookedAppointment> BookedAppointment { get; set; }
     public virtual DbSet<Client> Client { get; set; }
-    public DbSet<Esthetician> Esthetician { get; set; }
+    public virtual DbSet<Esthetician> Esthetician { get; set; }
     public DbSet<Resources> Resources { get; set; }
 
     string? DBUser = Environment.GetEnvironmentVariable("DATABASE_USER");

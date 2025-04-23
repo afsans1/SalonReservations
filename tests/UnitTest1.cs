@@ -111,7 +111,7 @@ public class TestBookedAppointment
             NailTech nailtech = new NailTech("Jane", "Doe", "username", "password");
             String Detail = "nail appointment for almond shaped acrylics";
             //that is a valid date in the future
-            BookedAppointment ValidDate= new BookedAppointment( 16, 4, 2025,3,client,nailtech, Detail );
+            BookedAppointment ValidDate= new BookedAppointment( 16, 4, 2026,3,client,nailtech, Detail );
             CorrectDate = true;
         }catch(Exception e){
             //do nothing
@@ -154,10 +154,23 @@ public class TestBookedAppointment
 [TestClass]
 public class TestDataBase{
     [TestMethod]
-    public void ScheduleAppointmentTest(){
+    public void ModifyCalendar_AddsAppointmentAndSaves()
+    {
+        // Arrange
         var mockSet = new Mock<DbSet<BookedAppointment>>();
         var mockContext = new Mock<SalonContext>();
-        // mockContext.Setup(m=>m.Day)
+        mockContext.Setup(m => m.BookedAppointment).Returns(mockSet.Object);
+
+        var service = new LashTech(mockContext.Object);
+        var client = new Client();
+        var esthetician = new LashTech();
+
+        // Act
+        service.ModifyCalendar(10, 5, 2025, 13, client, "fill");
+
+        // Assert
+        mockSet.Verify(m => m.Add(It.IsAny<BookedAppointment>()), Times.Once);
+        mockContext.Verify(m => m.SaveChanges(), Times.Once);
     }
 
 }
