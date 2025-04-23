@@ -1,10 +1,9 @@
 namespace code {
     public abstract class Esthetician : User {
-        // public SanitizingWipes SanitizingWipes;
         // public Calendar Calendar;
         public int ID{get;set;}
         public List<BookedAppointment>? Appointments {get; set;}
-        public ResourceManager ResourceManager {get;}
+        public ResourceManager ResourceManager {get; set;}
 
         private SalonContext _context;
 
@@ -13,19 +12,19 @@ namespace code {
         }
 
         public Esthetician() {}
-        
-        public Esthetician(String firstname, String lastname, String username, String password) : base(firstname, lastname, username, password) {
+
+        public Esthetician(String firstname, String lastname, String username, String password, SalonContext context) : base(firstname, lastname, username, password) {
             this.Appointments = new List<BookedAppointment>();
-            this.ResourceManager = new ResourceManager();
+            this.ResourceManager = new ResourceManager(context);
         }
 
-        // public abstract void DoService();
+        public abstract void DoService();
 
-        // public abstract void AddResources();
+        public abstract void Restock();
 
         public override String ShowCalendar() {
             String Calendar = "";
-            foreach (BookedAppointment Appointment in Appointments) {
+            foreach(BookedAppointment Appointment in Appointments) {
                 Calendar += Appointment.Client.FirstName + " " + Appointment.Client.LastName + "'s Appointment on " + Appointment.Day + "/" + 
                     Appointment.Month + "/" + Appointment.Year + " at " + Appointment.Hour + ", with " + Appointment.Esthetician.FirstName + " " + Appointment.Esthetician.LastName + ": " + Appointment.Detail + "\n";
             }
