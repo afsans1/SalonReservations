@@ -18,39 +18,39 @@ namespace code {
         
         public NailTech(String firstname, String lastname, String username, String password, SalonContext context) : base(firstname, lastname, username, password, context) {}
        
-        public override void DoService() {
-            ResourceManager.UseResource("Sanitizing Wipes", 2);
-            ResourceManager.UseResource("Nail File", 1);
+        public override void DoService(ResourceManager resourceManager) {
+            resourceManager.UseResource("Sanitizing Wipes", 2);
+            resourceManager.UseResource("Nail File", 1);
             
             int index = Array.IndexOf(AllColours, Colour);
             NailPolishUses[index] += 2;  // two coats per service!
             if(NailPolishUses[index] >= 16) {
-                ResourceManager.UseResource(AllColours[index], 1); // only goes down in the db after 16 uses
+                resourceManager.UseResource(AllColours[index], 1); // only goes down in the db after 16 uses
                 NailPolishUses[index] = 0;
             }
             if(Type == "Acrylic") {
                 AcrylicUses++;
                 if(AcrylicUses >= 100) {
-                    ResourceManager.UseResource("Acrylic Powder", 1); // only goes down in the db after 100 uses
+                    resourceManager.UseResource("Acrylic Powder", 1); // only goes down in the db after 100 uses
                     AcrylicUses = 0;
                 }
             }
-            Restock();
+            Restock(resourceManager);
         }
 
-        public override void Restock() {
-            if(ResourceManager.GetResource("Sanitizing Wipes").count <= 1)
-                ResourceManager.AddResource("Sanitizing Wipes", 40);
+        public override void Restock(ResourceManager resourceManager) {
+            if(resourceManager.GetResource("Sanitizing Wipes").count <= 1)
+                resourceManager.AddResource("Sanitizing Wipes", 40);
             
-            if(ResourceManager.GetResource("Nail File").count <= 1)
-                ResourceManager.AddResource("Nail File", 20);
+            if(resourceManager.GetResource("Nail File").count <= 1)
+                resourceManager.AddResource("Nail File", 20);
 
-            if(ResourceManager.GetResource("Acrylic Powder").count <= 1)
-                ResourceManager.AddResource("Acrylic Powder", 1);
+            if(resourceManager.GetResource("Acrylic Powder").count <= 1)
+                resourceManager.AddResource("Acrylic Powder", 1);
 
             foreach(String colour in AllColours) {
-                if(ResourceManager.GetResource(colour).count <= 1)
-                    ResourceManager.AddResource(colour, 5);
+                if(resourceManager.GetResource(colour).count <= 1)
+                    resourceManager.AddResource(colour, 5);
             }
         }
     }

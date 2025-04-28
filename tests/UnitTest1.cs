@@ -32,7 +32,9 @@ public class TestNailTech {
         nailTech.Colour = "Red Nail Polish";
         nailTech.Type = "Acrylic";
 
-        nailTech.DoService();
+        ResourceManager rm = new ResourceManager(mockContext.Object);
+
+        nailTech.DoService(rm);
 
         // https://documentation.help/Moq/121DDFF0.htm
         mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
@@ -67,7 +69,9 @@ public class TestNailTech {
 
         var nailTech = new NailTech("Nail", "Tech", "username", "password", mockContext.Object);
 
-        nailTech.Restock();
+        ResourceManager rm = new ResourceManager(mockContext.Object);
+
+        nailTech.Restock(rm);
 
         mockContext.Verify(m => m.SaveChanges(), Times.Exactly(6));
         Assert.AreEqual(41, resourcesList[0].count);
@@ -137,7 +141,9 @@ public class TestLashTech {
         var lashTech = new LashTech("Lash", "Tech", "username", "password", mockContext.Object);
         lashTech.Type = "Wispy Lashes";
 
-        lashTech.DoService();
+        ResourceManager rm = new ResourceManager(mockContext.Object);
+
+        lashTech.DoService(rm);
 
         mockContext.Verify(m => m.SaveChanges(), Times.Exactly(2));
         Assert.AreEqual(10, resourcesList[0].count);
@@ -169,7 +175,9 @@ public class TestLashTech {
 
         var lashTech = new LashTech("Lash", "Tech", "username", "password", mockContext.Object);
 
-        lashTech.Restock();
+        ResourceManager rm = new ResourceManager(mockContext.Object);
+
+        lashTech.Restock(rm);
 
         mockContext.Verify(m => m.SaveChanges(), Times.Exactly(5));
         Assert.AreEqual(41, resourcesList[0].count);
@@ -238,6 +246,7 @@ public class TestClient {
         Assert.AreEqual(expected, client.ShowCalendar());
     }
 }
+
 
 
 
