@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;
 
-
+// namespace model;
 public class SalonContext : DbContext
 {
     public DbSet<BookedAppointment> BookedAppointment { get; set; }

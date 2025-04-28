@@ -1,6 +1,7 @@
+using code;
+
 namespace code {
     public class ResourceManager {
-
         private SalonContext _context;
 
         public ResourceManager(SalonContext context) {
