@@ -164,12 +164,30 @@ namespace rabberjackies.Migrations
                 {
                     b.HasBaseType("code.Esthetician");
 
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.HasDiscriminator().HasValue("LashTech");
                 });
 
             modelBuilder.Entity("code.NailTech", b =>
                 {
                     b.HasBaseType("code.Esthetician");
+
+                    b.Property<string>("Colour")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.ToTable("Esthetician", t =>
+                        {
+                            t.Property("Type")
+                                .HasColumnName("NailTech_Type");
+                        });
 
                     b.HasDiscriminator().HasValue("NailTech");
                 });

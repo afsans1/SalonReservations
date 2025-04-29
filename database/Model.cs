@@ -5,8 +5,7 @@ using System;
 using System.Collections.Generic;
 
 // namespace model;
-public class SalonContext : DbContext
-{
+public class SalonContext : DbContext{
     public DbSet<BookedAppointment> BookedAppointment { get; set; }
     public virtual DbSet<Client> Client { get; set; }
     public virtual DbSet<Esthetician> Esthetician { get; set; }
@@ -18,13 +17,11 @@ public class SalonContext : DbContext
     string? DBPort = Environment.GetEnvironmentVariable("DATABASE_PORT");
     string? DBHost = Environment.GetEnvironmentVariable("DATABASE_HOST");
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder){
         optionsBuilder.UseNpgsql($"Host={DBHost};Port={DBPort};Database={DBName};Username={DBUser};Password={DBPassword}");
     }
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
-    {
+    protected override void OnModelCreating(ModelBuilder modelBuilder){
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(SalonContext).Assembly);
         modelBuilder.Entity<Esthetician>()
             .HasDiscriminator<string>("EstheticianType")
@@ -44,10 +41,8 @@ public class SalonContext : DbContext
 }
 
 
-public class BookedAppointmentEntityTypeConfiguration : IEntityTypeConfiguration<BookedAppointment>
-{
-    public void Configure(EntityTypeBuilder<BookedAppointment> builder)
-    {
+public class BookedAppointmentEntityTypeConfiguration : IEntityTypeConfiguration<BookedAppointment>{
+    public void Configure(EntityTypeBuilder<BookedAppointment> builder){
         builder.Property(b => b.Day).IsRequired();
         builder.Property(b => b.Month).IsRequired();
         builder.Property(b => b.Year).IsRequired();
@@ -56,8 +51,8 @@ public class BookedAppointmentEntityTypeConfiguration : IEntityTypeConfiguration
 
         builder
             .HasOne(b => b.Client)
-            .WithMany()
-            .HasForeignKey(b => b.ClientId);
+            .WithOne()
+            .HasForeignKey<BookedAppointment>(b => b.ClientId);
 
         builder
             .HasOne(b => b.Esthetician)
@@ -68,35 +63,22 @@ public class BookedAppointmentEntityTypeConfiguration : IEntityTypeConfiguration
 
 
 
-// public class EstheticianEntityTypeConfiguration : IEntityTypeConfiguration<Esthetician>
-// {
-//     public void Configure(EntityTypeBuilder<Esthetician> builder)
-//     {
-//         builder
-//             .Property(b => b.FirstName)
-//             .IsRequired();
-//             .Property(b => b.LastName)
-//             .IsRequired();
-//             .Property(b => b.BookedAppointment)
-//             .IsRequired();
-//             .Property(b => b.Username)
-//             .IsRequired();
-//     }
-// }
+public class ClientEntityTypeConfiguration : IEntityTypeConfiguration<Client>{
+    public void Configure(EntityTypeBuilder<Client> builder){
+        builder.Property(b => b.FirstName).IsRequired();
+        builder.Property(b => b.LastName).IsRequired();
+        builder.Property(b => b.Username).IsRequired();
+        builder.Property(b => b.Password).IsRequired();
+        builder.Property(b => b.Balance).IsRequired();
+    }
+}
 
 
-// public class EstheticianEntityTypeConfiguration : IEntityTypeConfiguration<Esthetician>
-// {
-//     public void Configure(EntityTypeBuilder<Esthetician> builder)
-//     {
-//         builder
-//             .Property(b => b.FirstName)
-//             .IsRequired();
-//             .Property(b => b.LastName)
-//             .IsRequired();
-//             .Property(b => b.Username)
-//             .IsRequired();
-//             .Property(b => b.Username)
-//             .IsRequired();
-//     }
-// }
+public class EstheticianEntityTypeConfiguration : IEntityTypeConfiguration<Esthetician>{
+    public void Configure(EntityTypeBuilder<Esthetician> builder){
+        builder.Property(b => b.FirstName).IsRequired();
+        builder.Property(b => b.LastName).IsRequired();
+        builder.Property(b => b.Username).IsRequired();
+        builder.Property(b => b.Password).IsRequired();
+    }
+}

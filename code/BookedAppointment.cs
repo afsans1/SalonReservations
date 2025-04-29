@@ -51,6 +51,6 @@ namespace code {
                 throw new ArgumentException("You cannot make an appointment on this date");
             }
         }
-        
+        //equals method
     }
 }
