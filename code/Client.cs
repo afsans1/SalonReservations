@@ -1,3 +1,23 @@
-public class Client : User{
-    public Calendar Calendar;
+namespace code {
+    public class Client : User {
+        // public Calendar Calendar;
+        public BookedAppointment? BookedAppointment {get; set;}
+        public int Balance {get; set;}
+
+        public Client() {}
+        public Client(String firstname, String lastname, String username, String password, BookedAppointment? bookedappointment, int balance) : base(firstname, lastname, username, password){
+            this.BookedAppointment = bookedappointment;
+            this.Balance = balance;
+        }
+
+        public override String ShowCalendar() {
+            if(BookedAppointment != null) {
+                return this.FirstName + " " + this.LastName + "'s " + BookedAppointment.Detail + ": \n" + " on " +
+                BookedAppointment.Day + "/" + BookedAppointment.Month + "/" + BookedAppointment.Year + " at " + BookedAppointment.Hour + 
+                " with " + BookedAppointment.Esthetician.FirstName + " " + BookedAppointment.Esthetician.LastName;
+            } else {
+                return "You have no appointment scheduled!";
+            }
+        }
+    }
 }
