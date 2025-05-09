@@ -12,11 +12,7 @@ namespace code {
         public Esthetician Esthetician{get;set;}
         public String Detail{get;set;}
 
-        private SalonContext _context;
-
-        public BookedAppointment(SalonContext context){
-            _context = context;
-        }
+        
 
         public BookedAppointment(){}
         
@@ -55,6 +51,6 @@ namespace code {
                 throw new ArgumentException("You cannot make an appointment on this date");
             }
         }
-        
+        //equals method
     }
 }

@@ -3,6 +3,12 @@ namespace code {
         public int ID{get;set;}
         public List<BookedAppointment>? Appointments {get; set;}
 
+        private SalonContext _context;
+
+        public Esthetician(SalonContext context){
+            _context = context;
+        }
+
         public Esthetician() {}
 
         public Esthetician(String firstname, String lastname, String username, String password, SalonContext context) : base(firstname, lastname, username, password) {

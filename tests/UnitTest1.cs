@@ -308,10 +308,88 @@ public class TestBookedAppointment
 [TestClass]
 public class TestDataBase{
     [TestMethod]
-    public void ScheduleAppointmentTest(){
-        var mockSet = new Mock<DbSet<BookedAppointment>>();
-        var mockContext = new Mock<SalonContext>();
-        // mockContext.Setup(m=>m.Day)
+    public void ResourceManagerTestUse()
+    {
+        // // Arrange
+        // var mockSet = new Mock<DbSet<Resources>>();
+        // var mockContext = new Mock<SalonContext>();
+        // mockContext.Setup(m => m.Resources).Returns(mockSet.Object);
+        // var service = new ResourceManager(mockContext.Object);
+        // var listresources = new List<Resources>();
+        // listresources.Add(new Resources(3, "Lash Glue"));
+        // listresources.Add(new Resources(2, "Sanitizing Wipes"));
+        // listresources.Add(new Resources(1, "Nail File"));
+        // var data = listresources.AsQueryable();
+        // mockSet.As<IQueryable<Resources>>().Setup(m=>m.Provider).Returns(data.Provider);
+        // mockSet.As<IQueryable<Resources>>().Setup(m=>m.Expression).Returns(data.Expression);
+        // mockSet.As<IQueryable<Resources>>().Setup(m=>m.ElementType).Returns(data.ElementType);
+        // mockSet.As<IQueryable<Resources>>().Setup(m=>m.GetEnumerator()).Returns(data.GetEnumerator());
+
+        // // Act
+        // foreach (Resources r in listresources){
+        //     service.AddResource(r.type,r.count);
+        // }
+
+        // // Assert
+        // mockSet.Verify(m => m.Add(It.IsAny<Resources>()), Times.Once);
+        // mockContext.Verify(m => m.SaveChanges(), Times.Once);
     }
 
-}
+
+    [TestMethod]
+
+    public void UserManagerSignup(){
+        //arrange
+        var mockEsthetician = new Mock<DbSet<Esthetician>>();
+        var mockClient = new Mock<DbSet<Client>>();
+        var mockContext = new Mock<SalonContext>();
+
+        var clients = new List<Client>();
+        var estheticians = new List<Esthetician>();
+
+        var service = new UserManager(mockContext.Object);
+        Client client = new Client("Fname", "Lname", "username", "password", null,0);
+        
+        var clientData = clients.AsQueryable();
+        mockClient.As<IQueryable<Client>>().Setup(m=>m.Provider).Returns(clientData.Provider);
+        mockClient.As<IQueryable<Client>>().Setup(m=>m.Expression).Returns(clientData.Expression);
+        mockClient.As<IQueryable<Client>>().Setup(m=>m.ElementType).Returns(clientData.ElementType);
+        mockClient.As<IQueryable<Client>>().Setup(m=>m.GetEnumerator()).Returns(clientData.GetEnumerator());
+
+        var estData = estheticians.AsQueryable();
+        mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.Provider).Returns(estData.Provider);
+        mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.Expression).Returns(estData.Expression);
+        mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.ElementType).Returns(estData.ElementType);
+        mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.GetEnumerator()).Returns(estData.GetEnumerator());
+
+        mockContext.Setup(m => m.Client).Returns(mockClient.Object);
+        mockContext.Setup(m => m.Esthetician).Returns(mockEsthetician.Object);
+
+        //act
+        service.SignUp(client);
+
+        //assert
+        mockClient.Verify(m => m.Add(It.IsAny<Client>()), Times.Once);
+        mockContext.Verify(m => m.SaveChanges(), Times.Once);
+
+    }
+
+
+    // [TestMethod]
+    // public void UserManagerDeleteUser(){
+    //     //arrange
+    //     var mockSet = new Mock<DbSet<Client>>();
+    //     var mockContext = new Mock<SalonContext>();
+    //     mockContext.Setup(m => m.Client).Returns(mockSet.Object);
+    //     var service = new UserManager(mockContext.Object);
+    //     Client client = new Client("Fname", "Lname", "username", "password", null,0);
+
+    //     //act
+    //     service.DeleteUser(client);
+
+    //     //assert
+    //     mockSet.Verify(m => m.Add(It.IsAny<Client>()), Times.Once);
+    //     mockContext.Verify(m => m.SaveChanges(), Times.Once);
+
+    // }
+}  
