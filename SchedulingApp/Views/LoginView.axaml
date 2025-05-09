@@ -9,21 +9,20 @@
               VerticalAlignment="Center"
               Width="400">
     
-        <Grid ColumnDefinitions="1*,4*"
-                RowDefinitions="*,*"  
-                Margin="4">
-                <TextBlock Text="Username: " Grid.Row="0" Grid.Column="0"/>
+        <Grid RowDefinitions="Auto, *, Auto, Auto"
+                x:Name="Root">
+                <TextBlock Classes="h1" Text="Esthetician Scheduling" />
+
                 <TextBox AcceptsReturn="False"
                         Text="{Binding Username}"
                         Watermark="Username"
-                        Grid.Row="0" Grid.Column="1"/>
+                        Grid.Row="1" Grid.Column="2"/>
 
-                <TextBlock Text="Password: " Grid.Row="1" Grid.Column="0"/>
                 <TextBox AcceptsReturn="False"
                         Text="{Binding Password}"
                         Watermark="Password"
                         PasswordChar="·"
-                        Grid.Row="1" Grid.Column="1"/>
+                        Grid.Row="2" Grid.Column="2"/>
         </Grid>
         <StackPanel HorizontalAlignment="Center"
                 VerticalAlignment="Center"

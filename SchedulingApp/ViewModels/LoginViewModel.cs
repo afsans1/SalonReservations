@@ -9,23 +9,24 @@ namespace SchedulingApp.ViewModels {
         public string _firstName;
         public string _lastName;
         private SalonContext _context;
+        private UserManager _userManager;
 
         public string Username {
             get => _username;
-            private set => this.RaiseAndSetIfChanged(ref _username, value);
+            set => this.RaiseAndSetIfChanged(ref _username, value);
         }
         public string Password {
             get => _password;
-            private set => this.RaiseAndSetIfChanged(ref _password, value);
+            set => this.RaiseAndSetIfChanged(ref _password, value);
         }
         public string FirstName {
             get => _firstName;
-            private set => this.RaiseAndSetIfChanged(ref _firstName, value);
+            set => this.RaiseAndSetIfChanged(ref _firstName, value);
         }
 
         public string LastName {
             get => _lastName;
-            private set => this.RaiseAndSetIfChanged(ref _lastName, value);
+            set => this.RaiseAndSetIfChanged(ref _lastName, value);
         }
         public User? User { get; private set;}
 
@@ -33,25 +34,25 @@ namespace SchedulingApp.ViewModels {
 
         public ReactiveCommand<Unit, Unit> Register { get; }
 
-        public LoginViewModel(SalonContext context) {
+        public LoginViewModel(SalonContext context, UserManager userManager) {
             _context = context;
             var loginEnabled = this.WhenAnyValue(
                 x => x.Username,
                 x => !string.IsNullOrWhiteSpace(x));
 
+            _userManager = userManager;
+
             Login = ReactiveCommand.Create(() => { }, loginEnabled);
             Register = ReactiveCommand.Create(() => { }, loginEnabled);
         }
 
-        public User RegisterUser() {
-            this.User = new Client(FirstName, LastName, Username, Password, null, 0);
-            return this.User;
+        public User RegisterUser(Client newUser) {
+            return this.User = _userManager.SignUp(newUser);
         }
 
 
         public User LoginUser() {
-            this.User = new Client(FirstName, LastName, Username, Password, null, 0);
-            return this.User;
+            return this.User = _userManager.Login(Username, Password);
         }
 
 
