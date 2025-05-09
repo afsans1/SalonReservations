@@ -60,6 +60,14 @@ namespace SchedulingApp.ViewModels {
                 Am.ScheduleAppointment(bookedAppointment);
             }
         }
+
+        // [RelayCommand]
+        // public void removeAppointment(BookedAppointment bookedAppointment){
+        //     if(bookedAppointment){
+
+        //     }
+        // }
+
     }
 
 }

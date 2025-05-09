@@ -52,5 +52,16 @@ namespace code {
             }
         }
         //equals method
+        public override bool Equals(object obj){
+            var item = obj as BookedAppointment;
+            if (item == null){
+                return false;
+            }
+            return this.ID.Equals(item.ID) && this.ClientId.Equals(item.ClientId) && this.EstheticianId.Equals(item.EstheticianId)&& this.Day.Equals(item.Day)&& 
+            this.Month.Equals(item.Month)&& this.Year.Equals(item.Year)&& this.Hour.Equals(item.Hour)&& this.Client.Equals(item.Client)&& 
+            this.Esthetician.Equals(item.Esthetician)&& this.Detail.Equals(item.Detail); 
+
+        }
+
     }
 }
