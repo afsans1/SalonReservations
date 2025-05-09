@@ -56,15 +56,16 @@ namespace code
                 .Where(u => u.Username.Equals(xUsername))
                 .ToList();
             //Could be simplified with some other query... probably
+            //Hashing has failed for now
             foreach (var client in query1)
             {
-                if(GetHash(client.Password).Equals(xPassword)){
+                if(client.Password.Equals(xPassword)){
                     return client;
                 }
             }
             foreach (var staff in query2)
             {
-                if(GetHash(staff.Password).Equals(xPassword)){
+                if(staff.Password.Equals(xPassword)){
                     return staff;
                 }
             }
@@ -83,7 +84,7 @@ namespace code
                 try{
                     return Login(newClient.Username, newClient.Password);
                 }catch(Exception e){
-                    throw new Exception("Something went wrong");
+                    throw new Exception("Something went wrong " + e);
                 }
             }
         }
