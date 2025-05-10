@@ -1,32 +1,73 @@
 using code;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
+using ReactiveUI;
+using System.Reactive;
+using System.Collections.Generic;
 namespace SchedulingApp.ViewModels {
-    public partial class BookAppointmentViewModel : ObservableObject {
-        [ObservableProperty]
-        private int day;
-        [ObservableProperty]
-        private int month;
-        [ObservableProperty]
-        private int year;
-        [ObservableProperty]
-        private int hour;
-        [ObservableProperty]
-        private Client client;
-        [ObservableProperty]
-        private Esthetician esthetician;
-        [ObservableProperty]
-        private String detail;
-        [ObservableProperty]
-        private User currentLoggedUser;
-        [ObservableProperty]
-        private SalonContext db;
-
-        [ObservableProperty]
-        private AppointmentManager am;
+    public partial class BookAppointmentViewModel : ViewModelBase {
+        private int _day;
+        private int _month;
+        private int _year;
+        private int _hour;
+        private Client _client;
+        private Esthetician _esthetician;
+        private String _detail;
+        private User _currentLoggedUser;
+        private SalonContext _db;
+        
+        private AppointmentManager _am;
 
         public List<Esthetician> AvailableEstheticians { get; }
 
+        public int Day {
+            get => _day;
+            set => this.RaiseAndSetIfChanged(ref _day, value);
+        }
+        public int Month {
+            get => _month;
+            set => this.RaiseAndSetIfChanged(ref _month, value);
+        }
+        public int Year {
+            get => _year;
+            set => this.RaiseAndSetIfChanged(ref _year, value);
+        }
+
+        public int Hour {
+            get => _hour;
+            set => this.RaiseAndSetIfChanged(ref _hour, value);
+        }
+
+        public Client Client {
+            get => _client;
+            set => this.RaiseAndSetIfChanged(ref _client, value);
+        }
+
+        public Esthetician Esthetician {
+            get => _esthetician;
+            set => this.RaiseAndSetIfChanged(ref _esthetician, value);
+        }
+
+        public String Detail {
+            get => _detail;
+            set => this.RaiseAndSetIfChanged(ref _detail, value);
+        }
+
+        public User CurrentLoggedUser {
+            get => _currentLoggedUser;
+            set => this.RaiseAndSetIfChanged(ref _currentLoggedUser, value);
+        }
+
+        public SalonContext Db {
+            get => _db;
+            set => this.RaiseAndSetIfChanged(ref _db, value);
+        }
+
+        public AppointmentManager Am {
+            get => _am;
+            set => this.RaiseAndSetIfChanged(ref _am, value);
+        }
+
+        public ReactiveCommand<BookedAppointment, Unit> AddAppointmentCommand { get; }
+        public ReactiveCommand<BookedAppointment, Unit> RemoveAppointmentCommand { get; }
 
         public BookAppointmentViewModel(){}
 
@@ -37,35 +78,40 @@ namespace SchedulingApp.ViewModels {
             Hour = bookedAppointment.Hour;
             Esthetician = bookedAppointment.Esthetician;
             Detail = bookedAppointment.Detail;
-            currentLoggedUser = userManager.currentLoggedUser;
+            CurrentLoggedUser = userManager.currentLoggedUser;
             AvailableEstheticians = userManager.db.Esthetician.ToList();
+
+            Am = new AppointmentManager();
+
+            AddAppointmentCommand = ReactiveCommand.Create<BookedAppointment>(AddAppointment);
+            RemoveAppointmentCommand = ReactiveCommand.Create<BookedAppointment>(RemoveAppointment);
         }
 
         public BookedAppointment GetBookedAppointment(){
             return new BookedAppointment(){
-                Day = this.Day,
-                Month = this.Month, 
-                Year = this.Year,
-                Hour = this.Hour,
-                Client = this.Client,
-                Esthetician = this.Esthetician,
-                Detail = this.Detail
+                Day = Day,
+                Month = Month, 
+                Year = Year,
+                Hour = Hour,
+                Client = Client,
+                Esthetician = Esthetician,
+                Detail = Detail
             };
         }
 
-        [RelayCommand]
-        public void addAppointment(BookedAppointment bookedAppointment){
+       
+        public void AddAppointment(BookedAppointment bookedAppointment){
             if(Am.VerifyNoConflict(bookedAppointment)){
                 Am.ScheduleAppointment(bookedAppointment);
             }
         }
 
-        [RelayCommand]
-        public void removeAppointment(BookedAppointment bookedAppointment){
-            if(currentLoggedUser == client){
-                Am.ClientCancelAppointment(client);
+        
+        public void RemoveAppointment(BookedAppointment bookedAppointment){
+            if(CurrentLoggedUser == Client){
+                Am.ClientCancelAppointment(Client);
             }else{
-                Am.EmployeeCancelAppointment(day, month, year, hour, esthetician);
+                Am.EmployeeCancelAppointment(Day, Month, Year, Hour, Esthetician);
             }
         }
 
