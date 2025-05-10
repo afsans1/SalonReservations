@@ -1,7 +1,6 @@
 using code;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using ReactiveUI;
 namespace SchedulingApp.ViewModels {
     public partial class BookAppointmentViewModel : ObservableObject {
         [ObservableProperty]
@@ -61,12 +60,14 @@ namespace SchedulingApp.ViewModels {
             }
         }
 
-        // [RelayCommand]
-        // public void removeAppointment(BookedAppointment bookedAppointment){
-        //     if(bookedAppointment){
-
-        //     }
-        // }
+        [RelayCommand]
+        public void removeAppointment(BookedAppointment bookedAppointment){
+            if(currentLoggedUser == client){
+                Am.ClientCancelAppointment(client);
+            }else{
+                Am.EmployeeCancelAppointment(day, month, year, hour, esthetician);
+            }
+        }
 
     }
 
