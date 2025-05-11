@@ -16,7 +16,8 @@ namespace SchedulingApp.ViewModels {
         
         private AppointmentManager _am;
 
-        public List<Esthetician> AvailableEstheticians { get; }
+        public List<Esthetician> AvailableEstheticians { get; } = new List<Esthetician>();
+
 
         public int Day {
             get => _day;
@@ -114,6 +115,8 @@ namespace SchedulingApp.ViewModels {
                 Am.EmployeeCancelAppointment(Day, Month, Year, Hour, Esthetician);
             }
         }
+
+        
 
     }
 

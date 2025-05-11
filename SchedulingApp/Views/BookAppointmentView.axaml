@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SchedulingApp.Views.BookAppointmentView">
+
+
+      <StackPanel>
+        <Border Margin="5" CornerRadius="10" Background="LightBlue">
+            <TextBlock Margin="5" 
+                    FontSize="24" 
+                    HorizontalAlignment="Center" 
+                    Text="Book an appointment!">
+            </TextBlock>
+            
+        </Border>
+        <StackPanel Margin="20">
+                  <Calendar x:Name="calendar" SelectionMode="SingleDate"/>
+            </StackPanel>
+
+            <StackPanel Margin="20" Spacing="4">
+                  <Label Content="Please choose your time:"/>
+                  <TimePicker ClockIdentifier="24HourClock"              
+                              MinuteIncrement="20"/>
+      </StackPanel>
+        
+    </StackPanel>
+</UserControl>
