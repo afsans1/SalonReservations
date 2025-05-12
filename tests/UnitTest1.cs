@@ -383,60 +383,92 @@ public class TestDataBase{
     }
 
 
-    // [TestMethod]
+    [TestMethod]
 
-    // public void UserManagerSignup(){
-    //     //arrange
-    //     var mockEsthetician = new Mock<DbSet<Esthetician>>();
-    //     var mockClient = new Mock<DbSet<Client>>();
-    //     var mockContext = new Mock<SalonContext>();
+    public void UserManagerSignup(){
 
-    //     var clients = new List<Client>();
-    //     var estheticians = new List<Esthetician>();
+        //arrange
+        var mockEsthetician = new Mock<DbSet<Esthetician>>();
+        var mockClient = new Mock<DbSet<Client>>();
+        var mockContext = new Mock<SalonContext>();
 
-    //     var service = new UserManager(mockContext.Object);
-    //     Client client = new Client("Fname", "Lname", "username", "password", null,0);
+        var clients = new List<Client>();
+        var estheticians = new List<Esthetician>();
+
+        clients.Add(new Client("this", "is_not", "a_real", "person",null,0));
         
-    //     var clientData = clients.AsQueryable();
-    //     mockClient.As<IQueryable<Client>>().Setup(m=>m.Provider).Returns(clientData.Provider);
-    //     mockClient.As<IQueryable<Client>>().Setup(m=>m.Expression).Returns(clientData.Expression);
-    //     mockClient.As<IQueryable<Client>>().Setup(m=>m.ElementType).Returns(clientData.ElementType);
-    //     mockClient.As<IQueryable<Client>>().Setup(m=>m.GetEnumerator()).Returns(clientData.GetEnumerator());
+        estheticians.Add(new LashTech("this", "is_not", "a_real", "person",null));
+        estheticians.Add(new NailTech("Fname", "Lname", "username", "password",null));
 
-    //     var estData = estheticians.AsQueryable();
-    //     mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.Provider).Returns(estData.Provider);
-    //     mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.Expression).Returns(estData.Expression);
-    //     mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.ElementType).Returns(estData.ElementType);
-    //     mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.GetEnumerator()).Returns(estData.GetEnumerator());
+        var service = new UserManager(mockContext.Object);
+        Client client = new Client("Fname", "Lname", "username", "password", null,0);
+        LashTech staff = new LashTech("this", "is_not", "a_real", "person", null);
+        
+        var clientData = clients.AsQueryable();
+        mockClient.As<IQueryable<Client>>().Setup(m=>m.Provider).Returns(clientData.Provider);
+        mockClient.As<IQueryable<Client>>().Setup(m=>m.Expression).Returns(clientData.Expression);
+        mockClient.As<IQueryable<Client>>().Setup(m=>m.ElementType).Returns(clientData.ElementType);
+        mockClient.As<IQueryable<Client>>().Setup(m=>m.GetEnumerator()).Returns(clientData.GetEnumerator());
 
-    //     mockContext.Setup(m => m.Client).Returns(mockClient.Object);
-    //     mockContext.Setup(m => m.Esthetician).Returns(mockEsthetician.Object);
+        var estData = estheticians.AsQueryable();
+        mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.Provider).Returns(estData.Provider);
+        mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.Expression).Returns(estData.Expression);
+        mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.ElementType).Returns(estData.ElementType);
+        mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.GetEnumerator()).Returns(estData.GetEnumerator());
 
-    //     //act
-    //     service.SignUp(client);
-    //     //assert
-    //     mockClient.Verify(m => m.Add(It.IsAny<Client>()), Times.Once);
-    //     mockContext.Verify(m => m.SaveChanges(), Times.Once);
+        mockContext.Setup(m => m.Client).Returns(mockClient.Object);
+        mockContext.Setup(m => m.Esthetician).Returns(mockEsthetician.Object);
+        
+        //act
+        service.SignUp(client);
+        //assert
+        mockClient.Verify(m => m.Add(It.IsAny<Client>()), Times.Once);
+        mockContext.Verify(m => m.SaveChanges(), Times.Once);
 
-    // }
+    }
 
 
-    // [TestMethod]
-    // public void UserManagerDeleteUser(){
-    //     //arrange
-    //     var mockSet = new Mock<DbSet<Client>>();
-    //     var mockContext = new Mock<SalonContext>();
-    //     mockContext.Setup(m => m.Client).Returns(mockSet.Object);
-    //     var service = new UserManager(mockContext.Object);
-    //     Client client = new Client("Fname", "Lname", "username", "password", null,0);
+    [TestMethod]
+    public void UserManagerDeleteUser(){
+        //arrange
+        var mockEsthetician = new Mock<DbSet<Esthetician>>();
+        var mockClient = new Mock<DbSet<Client>>();
+        var mockContext = new Mock<SalonContext>();
 
-    //     //act
-    //     service.DeleteUser(client);
+        var clients = new List<Client>();
+        var estheticians = new List<Esthetician>();
 
-    //     //assert
-    //     mockSet.Verify(m => m.Add(It.IsAny<Client>()), Times.Once);
-    //     mockContext.Verify(m => m.SaveChanges(), Times.Once);
+        clients.Add(new Client("this", "is_not", "a_real", "person",null,0));
+        
+        estheticians.Add(new LashTech("this", "is_not", "a_real", "person",null));
+        estheticians.Add(new NailTech("Fname", "Lname", "username", "password",null));
 
-    // }
+        var service = new UserManager(mockContext.Object);
+        Client client = new Client("Fname", "Lname", "username", "password", null,0);
+        LashTech staff = new LashTech("this", "is_not", "a_real", "person", null);
+        
+        var clientData = clients.AsQueryable();
+        mockClient.As<IQueryable<Client>>().Setup(m=>m.Provider).Returns(clientData.Provider);
+        mockClient.As<IQueryable<Client>>().Setup(m=>m.Expression).Returns(clientData.Expression);
+        mockClient.As<IQueryable<Client>>().Setup(m=>m.ElementType).Returns(clientData.ElementType);
+        mockClient.As<IQueryable<Client>>().Setup(m=>m.GetEnumerator()).Returns(clientData.GetEnumerator());
+
+        var estData = estheticians.AsQueryable();
+        mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.Provider).Returns(estData.Provider);
+        mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.Expression).Returns(estData.Expression);
+        mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.ElementType).Returns(estData.ElementType);
+        mockEsthetician.As<IQueryable<Esthetician>>().Setup(m=>m.GetEnumerator()).Returns(estData.GetEnumerator());
+
+        mockContext.Setup(m => m.Client).Returns(mockClient.Object);
+        mockContext.Setup(m => m.Esthetician).Returns(mockEsthetician.Object);
+        
+        //act
+        service.SignUp(client);
+        //assert
+        mockClient.Verify(m => m.RemoveRange(It.IsAny<IQueryable<Client>>()), Times.Once);
+        mockClient.Verify(m => m.RemoveRange(It.IsAny<IQueryable<Client>>()), Times.Once);
+        mockClient.Verify(m => m.RemoveRange(It.IsAny<IQueryable<Client>>()), Times.Exactly(2));
+        mockContext.Verify(m => m.SaveChanges(), Times.Once);
+    }
     
 }  
