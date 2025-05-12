@@ -66,6 +66,7 @@ namespace SchedulingApp.ViewModels {
             get => _am;
             set => this.RaiseAndSetIfChanged(ref _am, value);
         }
+        public ReactiveCommand<Unit, BookedAppointment> GetBookedAppointmentCommand { get; }
 
         public ReactiveCommand<BookedAppointment, Unit> AddAppointmentCommand { get; }
         public ReactiveCommand<BookedAppointment, Unit> RemoveAppointmentCommand { get; }
@@ -84,6 +85,7 @@ namespace SchedulingApp.ViewModels {
 
             Am = new AppointmentManager();
 
+            GetBookedAppointmentCommand = ReactiveCommand.Create<BookedAppointment>(GetBookedAppointment);
             AddAppointmentCommand = ReactiveCommand.Create<BookedAppointment>(AddAppointment);
             RemoveAppointmentCommand = ReactiveCommand.Create<BookedAppointment>(RemoveAppointment);
         }

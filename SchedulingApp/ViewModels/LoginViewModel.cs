@@ -47,14 +47,12 @@ namespace SchedulingApp.ViewModels {
         }
 
         public User RegisterUser(Client newUser) {
-            this.User = _userManager.SignUp(newUser);
-            return this.User;
+            return this.User = _userManager.SignUp(newUser);
         }
 
 
         public User LoginUser() {
-            this.User = _userManager.Login(Username, Password);
-            return this.User;
+            return this.User = _userManager.Login(Username, Password);
         }
 
 

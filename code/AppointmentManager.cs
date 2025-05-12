@@ -70,5 +70,17 @@ namespace code
             CurrentUser.Balance = CurrentUser.Balance - 100;
             db.SaveChanges();
         }
+
+        // public BookedAppointment GetBookedAppointment(Client client){
+        //     var query = db.BookedAppointment
+        //         .Where(a => a.Client.Username.Equals(client.Username))
+        //         .ToList();
+        //     if(query.Count == 0){
+        //         throw new Exception("They aren't scheduled anywhere");
+        //     }
+
+        //     BookedAppointment bookedAppointment = db.BookedAppo 
+        //     return db.BookedAppointment;
+        // }
     }
 }

@@ -1,4 +1,4 @@
-﻿﻿using ReactiveUI;
+﻿﻿﻿﻿using ReactiveUI;
 using code;
 using System.Reactive;
 using Avalonia.Controls.Platform;
@@ -8,11 +8,11 @@ public partial class MainWindowViewModel : ViewModelBase {
     Client Client;
     private ViewModelBase _content;
     public SalonContext SalonContext { get; }
-    public UserManager UserManager { get; set;} 
+    public UserManager UserManager { get; }
     private BookAppointmentViewModel bvm { get; set;}
     public ViewModelBase Content {
-        get => _content;
-        private set => this.RaiseAndSetIfChanged(ref _content, value);
+            get => _content;
+            private set => this.RaiseAndSetIfChanged(ref _content, value);
     }
 
     public ReactiveCommand<Unit, Unit> Appointment { get; }
@@ -38,16 +38,12 @@ public partial class MainWindowViewModel : ViewModelBase {
     }
 
     private void ShowUserAppointment() {
-        var appointment = new BookedAppointment();
-        DisplayAppointment(appointment);
+        DisplayAppointment(bvm.GetBookedAppointment());
     }
-
     private void DisplayAppointment(BookedAppointment appointment) {
-        UserManager = new UserManager(SalonContext);
         bvm = new BookAppointmentViewModel(appointment, UserManager);
-        Content = bvm;
+        // Content = bvm;  //needs to be using ReactiveUI
     }
-
 
 
 }
