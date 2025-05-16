@@ -61,15 +61,29 @@ namespace code
             return true;
         }
 
-        //Schedule appointment (to be called after all other checks are made)
         public void ScheduleAppointment(BookedAppointment appointment){
-            db.Add(appointment);
-            var CurrentUser = db.Client
-                .Where(a => a.Username.Equals(appointment.Client.Username))
-                .First();
-            CurrentUser.Balance = CurrentUser.Balance - 100;
+            //Find the client where the ID matches the ClientId/EstheticianID of the BookedAppointment
+            var client = db.Client.FirstOrDefault(c => c.ID == appointment.ClientId);
+            var esthetician = db.Esthetician.FirstOrDefault(e => e.ID == appointment.EstheticianId);
+             
+
+            if (client == null || esthetician == null)
+                throw new Exception("Client or Esthetician not found.");
+            appointment.Client = client;
+            appointment.Esthetician = esthetician;
+
+            db.BookedAppointment.Add(appointment);
+
+            client.Balance -= 100;
+
             db.SaveChanges();
         }
+
+        public bool HasExistingAppointment(Client client){
+            return db.BookedAppointment.Any(a => a.ClientId == client.ID);
+        }
+
+
 
         // public BookedAppointment GetBookedAppointment(Client client){
         //     var query = db.BookedAppointment

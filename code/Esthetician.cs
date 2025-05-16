@@ -1,5 +1,7 @@
 namespace code {
     public abstract class Esthetician : User {
+        public string Display => $"{FirstName} {LastName} ({Username})";
+
         public int ID{get;set;}
         public List<BookedAppointment>? Appointments {get; set;}
 

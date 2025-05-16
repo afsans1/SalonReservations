@@ -5,25 +5,41 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SchedulingApp.Views.BookAppointmentView">
 
-
-      <StackPanel>
-        <Border Margin="5" CornerRadius="10" Background="LightBlue">
-            <TextBlock Margin="5" 
-                    FontSize="24" 
-                    HorizontalAlignment="Center" 
-                    Text="Book an appointment!">
-            </TextBlock>
-            
-        </Border>
-        <StackPanel Margin="20">
-                  <Calendar x:Name="calendar" SelectionMode="SingleDate"/>
-            </StackPanel>
-
-            <StackPanel Margin="20" Spacing="4">
-                  <Label Content="Please choose your time:"/>
-                  <TimePicker ClockIdentifier="24HourClock"              
-                              MinuteIncrement="20"/>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+      <Border Margin="5" CornerRadius="10" Background="LightBlue">
+          <TextBlock Margin="5" 
+                  FontSize="24" 
+                  HorizontalAlignment="Center" 
+                  Text="Book an appointment!">
+          </TextBlock>
+      </Border>
+      <StackPanel Margin="20">
+        <Calendar x:Name="calendar" SelectionMode="SingleDate" SelectedDate="{Binding SelectedDate}"/>
       </StackPanel>
-        
+
+      <StackPanel Margin="20" Spacing="4">
+        <Label Content="Please choose your time:"/>
+        <TimePicker ClockIdentifier="24HourClock"              
+                    MinuteIncrement="20" SelectedTime="{Binding SelectedTime}"/>
+      </StackPanel>
+
+      <StackPanel Margin="20">
+        <ComboBox ItemsSource="{Binding AvailableEstheticians}"
+          SelectedItem="{Binding Esthetician}"
+          MaxDropDownHeight="100">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Display}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+      <TextBox AcceptsReturn="False"
+                        Text="{Binding Detail}"
+                        Watermark="Enter appointment specifications. (What kind of service you would like)"
+                        Grid.Row="1" Grid.Column="2"/>
+      <Button Command="{Binding AddAppointmentCommand}">Make Appointment</Button>
     </StackPanel>
+  </ScrollViewer>
 </UserControl>

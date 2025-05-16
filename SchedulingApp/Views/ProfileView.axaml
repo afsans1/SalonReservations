@@ -17,6 +17,7 @@
                         Text="{Binding Username}"
                         Watermark="Username"
                         Grid.Row="1" Grid.Column="2"/>
+                
 
                 <TextBox AcceptsReturn="False"
                         Text="{Binding Password}"

@@ -3,7 +3,7 @@ using System.Text;
 namespace code
 {
     public class UserManager{
-        public User currentLoggedUser {get;}
+        public User currentLoggedUser {get;set;}
 
         public SalonContext db {get;set;}
 
@@ -58,13 +58,13 @@ namespace code
             //Could be simplified with some other query... probably
             foreach (var client in query1)
             {
-                if(GetHash(client.Password).Equals(xPassword)){
+                if(client.Password==xPassword){
                     return client;
                 }
             }
             foreach (var staff in query2)
             {
-                if(GetHash(staff.Password).Equals(xPassword)){
+                if(staff.Password.Equals(xPassword)){
                     return staff;
                 }
             }
