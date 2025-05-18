@@ -64,7 +64,7 @@ namespace code
             }
             foreach (var staff in query2)
             {
-                if(staff.Password.Equals(xPassword)){
+                if(staff.Password==xPassword){
                     return staff;
                 }
             }
@@ -75,14 +75,14 @@ namespace code
         public User SignUp(Client newClient){
             if(IsUsernnameTaken(newClient.Username)){
                 throw new Exception("Username is already taken");
-            }else if(!(IsPasswordValid(newClient.Password) && IsUsernnameValid(newClient.Username))){
+            }else if(!IsUsernnameValid(newClient.Username)){
                 throw new Exception("Invalid Username or Password");
             }else{
                 db.Client.Add(newClient);
                 db.SaveChanges();
                 try{
                     return Login(newClient.Username, newClient.Password);
-                }catch(Exception e){
+                }catch(Exception){
                     throw new Exception("Something went wrong");
                 }
             }
