@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SchedulingApp.Views.ProfileView">
+
+<StackPanel HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Width="400">
+    
+        <Grid RowDefinitions="Auto, *, Auto, Auto"
+                x:Name="Root">
+                <TextBlock Classes="h1" Text="Profile" />
+
+                <TextBox AcceptsReturn="False"
+                        Text="{Binding Username}"
+                        Watermark="Username"
+                        Grid.Row="1" Grid.Column="2"/>
+                
+
+                <TextBox AcceptsReturn="False"
+                        Text="{Binding Password}"
+                        Watermark="Password"
+                        PasswordChar="·"
+                        Grid.Row="2" Grid.Column="2"/>
+        </Grid>
+        <StackPanel HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Width="200">
+                <TextBox AcceptsReturn="False"
+                        Text="{Binding Password}"
+                        Watermark="New Password"
+                        PasswordChar="·"
+                        Grid.Row="2" Grid.Column="2"/>
+                <Button Command="{Binding changePassword}">Change Password</Button>
+                <Button Command="{Binding deleteUser}">Delete Account</Button>
+        </StackPanel>
+  </StackPanel>
+</UserControl>
