@@ -9,8 +9,7 @@ namespace SchedulingApp.ViewModels {
         public string _firstName;
         public string _lastName;
         private UserManager _userManager;
-
-        private AppointmentManager _am;
+       public AppointmentManager Am { get; set; }
         private User _currentLoggedUser;
         private string _appointment;
         public ReactiveCommand<Unit, Unit> changePassword { get; }
@@ -46,11 +45,6 @@ namespace SchedulingApp.ViewModels {
             set => this.RaiseAndSetIfChanged(ref _currentLoggedUser, value);
         }
 
-        public AppointmentManager Am {
-            get => _am;
-            set => this.RaiseAndSetIfChanged(ref _am, value);
-        }
-
         public ProfileViewModel(UserManager userManager, User currentUser) {
             CurrentLoggedUser = currentUser;
             Username = CurrentLoggedUser.Username;
@@ -60,14 +54,17 @@ namespace SchedulingApp.ViewModels {
 
             if (CurrentLoggedUser is Client) {
                 Client client = (Client)CurrentLoggedUser;
+                client.BookedAppointment = _userManager.db.BookedAppointment
+                    .FirstOrDefault(a => a.ClientId == client.ID);
+
                 Appointment = client.ShowCalendar();
             } 
 
             // GetBookedAppointmentCommand = ReactiveCommand.Create<BookedAppointment>(GetBookedAppointment);
             changePassword = ReactiveCommand.Create(() => {
                 if (CurrentLoggedUser is Client) {
-                    Client client = (Client)
-                    CurrentLoggedUser;ChangePassword(client, Password);
+                    Client client = (Client)CurrentLoggedUser;
+                    ChangePassword(client, Password);
                 }});
 
             deleteUser = ReactiveCommand.Create(() => { DeleteUser(); });
