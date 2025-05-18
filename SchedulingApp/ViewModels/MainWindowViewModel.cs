@@ -39,6 +39,7 @@ public partial class MainWindowViewModel : ViewModelBase {
     private void ShowProfile(User user){
         ProfileViewModel pvm = new ProfileViewModel(UserManager, user);
         pvm.CurrentLoggedUser = user;
+        pvm.deleteUser.Subscribe(x=>{ShowLogin();});
 
         Content = pvm;
     }
