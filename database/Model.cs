@@ -6,9 +6,9 @@ using System.Collections.Generic;
 
 
 // namespace model;
-public class SalonContext : DbContext{
-    
-    public DbSet<BookedAppointment> BookedAppointment { get; set; }
+public class SalonContext : DbContext
+{
+    public virtual DbSet<BookedAppointment> BookedAppointment { get; set; }
     public virtual DbSet<Client> Client { get; set; }
     public virtual DbSet<Esthetician> Esthetician { get; set; }
     public virtual DbSet<Resources> Resources { get; set; }

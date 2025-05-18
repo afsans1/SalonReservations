@@ -56,6 +56,7 @@ namespace code
                 .Where(u => u.Username.Equals(xUsername))
                 .ToList();
             //Could be simplified with some other query... probably
+            //Hashing has failed for now
             foreach (var client in query1)
             {
                 if(client.Password==xPassword){
