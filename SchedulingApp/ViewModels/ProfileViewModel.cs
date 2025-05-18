@@ -60,13 +60,11 @@ namespace SchedulingApp.ViewModels {
                 Appointment = client.ShowCalendar();
             } 
 
-            // GetBookedAppointmentCommand = ReactiveCommand.Create<BookedAppointment>(GetBookedAppointment);
             changePassword = ReactiveCommand.Create(() => {
                 if (CurrentLoggedUser is Client) {
                     Client client = (Client)CurrentLoggedUser;
                     ChangePassword(client, Password);
                 }});
-
             deleteUser = ReactiveCommand.Create(() => { DeleteUser(); });
             removeAppointment = ReactiveCommand.Create(() => { RemoveAppointment(); });
         }
@@ -85,20 +83,5 @@ namespace SchedulingApp.ViewModels {
                 Appointment = "No appointment currently booked";
             }
         }
-
-        // public BookedAppointment GetBookedAppointment(AppointmentManager am){
-        //     return new BookedAppointment(){
-        //         Day = Day,
-        //         Month = Month, 
-        //         Year = Year,
-        //         Hour = Hour,
-        //         Client = Client,
-        //         Esthetician = Esthetician,
-        //         Detail = Detail
-        //     };
-        // }
-
-
     }
-
 }
