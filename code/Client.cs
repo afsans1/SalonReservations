@@ -1,6 +1,5 @@
 namespace code {
     public class Client : User {
-        // public Calendar Calendar;
         public BookedAppointment? BookedAppointment {get; set;}
         public int Balance {get; set;}
 
@@ -10,6 +9,7 @@ namespace code {
             this.Balance = balance;
         }
 
+        // Shows the clients appointment
         public override String ShowCalendar() {
             if(BookedAppointment != null) {
                 return this.FirstName + " " + this.LastName + "'s " + BookedAppointment.Detail + ": \n" + " on " +

@@ -8,6 +8,7 @@ namespace code {
             _context = context;
         }
 
+        // Makes specified resource(item) amount go down by the given quantity in the database
         public void UseResource(String item, int quantity) {
             var resource = GetResource(item);
             resource.count -= quantity;
@@ -16,12 +17,14 @@ namespace code {
             _context.SaveChanges();
         }
 
+        // Makes specified resource(item) amount go up by the given quantity in the database
         public void AddResource(String item, int quantity) {
             var resource = GetResource(item);
             resource.count += quantity;
             _context.SaveChanges();
         }
 
+        // Gets specified resource from the database
         public Resources GetResource(String item) {
             var resource = _context.Resources
                 .Where(r => r.type.Equals(item))

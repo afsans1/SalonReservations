@@ -22,7 +22,7 @@ namespace code {
             this.LastName = lastname;
             this.Username = username;
             this.Password = password;
-            this.Manager = new UserManager();
+            this.Manager = new UserManager(_context);
         }
 
         public abstract String ShowCalendar();
