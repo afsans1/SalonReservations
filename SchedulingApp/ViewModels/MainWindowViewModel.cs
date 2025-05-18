@@ -57,7 +57,6 @@ public partial class MainWindowViewModel : ViewModelBase {
     }
     private void DisplayAppointment(BookedAppointment appointment) {
         bvm = new BookAppointmentViewModel(appointment, UserManager);
-        // Content = bvm;  //needs to be using ReactiveUI
     }
 
 
