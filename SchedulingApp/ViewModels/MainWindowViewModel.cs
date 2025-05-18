@@ -36,16 +36,19 @@ public partial class MainWindowViewModel : ViewModelBase {
         Content = lvm;
     }
 
-    private void BookAppointment(){
-        BookedAppointment ba = new BookedAppointment();
-        bvm = new BookAppointmentViewModel(ba, UserManager);
-        // bvm.GetBookedAppointmentCommand.Subscribe(x=> {PrepareMainPage(bvm.AddAppointment(bvm.bookedAppointment));});
+    private void ShowProfile(User user){
+        ProfileViewModel pvm = new ProfileViewModel(UserManager, user);
+        pvm.CurrentLoggedUser = user;
 
+        Content = pvm;
     }
+
     public void PrepareMainPage(User user){
         User = user;
+
         BookedAppointment ba = new BookedAppointment();
         bvm = new BookAppointmentViewModel(ba, UserManager);
+        bvm.AddAppointmentCommand.Subscribe(x => { ShowProfile(user); });
         Content = bvm;
     }
 

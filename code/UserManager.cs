@@ -97,8 +97,10 @@ namespace code
                 .Where(u => u.Username.Equals(user.Username))
                 .ToList();
             //KEEP EYE ON THIS, DON'T FULLY TRUST    
-            query1.ForEach(u => u.Password = GetHash(newPassword));
-            query2.ForEach(u => u.Password = GetHash(newPassword));
+            // query1.ForEach(u => u.Password = GetHash(newPassword));
+            // query2.ForEach(u => u.Password = GetHash(newPassword));
+            query1.ForEach(u => u.Password = newPassword);
+            query2.ForEach(u => u.Password = newPassword);
             db.SaveChanges();
         }
 

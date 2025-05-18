@@ -38,8 +38,8 @@ namespace SchedulingApp.ViewModels {
             private set => this.RaiseAndSetIfChanged(ref _user, value);
         }
 
-        public ReactiveCommand<Unit, User?> Login { get; }
-        public ReactiveCommand<Unit, User?> Register { get; }
+        public ReactiveCommand<Unit, User> Login { get; }
+        public ReactiveCommand<Unit, User> Register { get; }
         public ReactiveCommand<Unit, Unit> ShowRegisterFields { get; }
 
         public LoginViewModel(UserManager userManager) {
@@ -66,13 +66,13 @@ namespace SchedulingApp.ViewModels {
             ShowRegisterFields = ReactiveCommand.Create(() => { Registering = true; });
         }
 
-        public User? RegisterUser(Client newUser) {
+        public User RegisterUser(Client newUser) {
             var user = _userManager.SignUp(newUser);    
             _userManager.currentLoggedUser = user;
             return this.User = user;
         }
 
-        public User? LoginUser() {
+        public User LoginUser() {
             var user = _userManager.Login(Username, Password);
             _userManager.currentLoggedUser = user;
             return this.User = user;
