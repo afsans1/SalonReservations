@@ -9,15 +9,20 @@ namespace SchedulingApp.ViewModels {
         public string _firstName;
         public string _lastName;
         private UserManager _userManager;
-
-        private UserManager _appointmentManager;
+       public AppointmentManager Am { get; set; }
         private User _currentLoggedUser;
+        private string _appointment;
         public ReactiveCommand<Unit, Unit> changePassword { get; }
 
         public ReactiveCommand<Unit, Unit> deleteUser { get; }
         public ReactiveCommand<Unit, BookedAppointment> GetBookedAppointmentCommand { get; }
 
+        public ReactiveCommand<Unit, Unit> removeAppointment { get; }
 
+        public string Appointment {
+            get => _appointment;
+            set => this.RaiseAndSetIfChanged(ref _appointment, value);
+        }
         public string Username {
             get => _username;
             set => this.RaiseAndSetIfChanged(ref _username, value);
@@ -40,41 +45,43 @@ namespace SchedulingApp.ViewModels {
             set => this.RaiseAndSetIfChanged(ref _currentLoggedUser, value);
         }
 
-
-
-        public ProfileViewModel(UserManager userManager) {
-            var loginEnabled = this.WhenAnyValue(
-                x => x.Username,
-                x => !string.IsNullOrWhiteSpace(x));
-
+        public ProfileViewModel(UserManager userManager, User currentUser) {
+            CurrentLoggedUser = currentUser;
+            Username = CurrentLoggedUser.Username;
+            Password = CurrentLoggedUser.Password; 
             _userManager = userManager;
-            // GetBookedAppointmentCommand = ReactiveCommand.Create<BookedAppointment>(GetBookedAppointment);
-            changePassword = ReactiveCommand.Create(() => { });
-            deleteUser = ReactiveCommand.Create(() => { });
+            Am = new AppointmentManager();
+
+            if (CurrentLoggedUser is Client) {
+                Client client = (Client)CurrentLoggedUser;
+                client.BookedAppointment = _userManager.db.BookedAppointment
+                    .FirstOrDefault(a => a.ClientId == client.ID);
+
+                Appointment = client.ShowCalendar();
+            } 
+
+            changePassword = ReactiveCommand.Create(() => {
+                if (CurrentLoggedUser is Client) {
+                    Client client = (Client)CurrentLoggedUser;
+                    ChangePassword(client, Password);
+                }});
+            deleteUser = ReactiveCommand.Create(() => { DeleteUser(); });
+            removeAppointment = ReactiveCommand.Create(() => { RemoveAppointment(); });
         }
 
         public void ChangePassword(Client CurrentLoggedUser, String newPassword) {
             _userManager.ChangePassword(CurrentLoggedUser, newPassword);
         }
 
-
         public void DeleteUser() {
             _userManager.DeleteUser(CurrentLoggedUser);
         }
 
-        // public BookedAppointment GetBookedAppointment(AppointmentManager am){
-        //     return new BookedAppointment(){
-        //         Day = Day,
-        //         Month = Month, 
-        //         Year = Year,
-        //         Hour = Hour,
-        //         Client = Client,
-        //         Esthetician = Esthetician,
-        //         Detail = Detail
-        //     };
-        // }
-
-
+        public void RemoveAppointment() {
+            if (CurrentLoggedUser is Client client) {
+                Am.ClientCancelAppointment(client);
+                Appointment = "No appointment currently booked";
+            }
+        }
     }
-
 }

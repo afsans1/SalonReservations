@@ -11,9 +11,9 @@ namespace code
             db = context;
         }
 
-        public UserManager(){
-            db = new SalonContext();
-        }
+        // public UserManager(){
+        //     db = new SalonContext();
+        // }
 
 
         private static string GetHash(string input){
@@ -36,7 +36,7 @@ namespace code
         public bool IsUsernnameTaken(string xUsername){
             var query1 = db.Client.Where(u => u.Username.Equals(xUsername));
             var query2 = db.Esthetician.Where(u => u.Username.Equals(xUsername));
-            return !(query1.Count() == 0 && query1.Count() == 0);
+            return !(query1.Count() == 0 && query2.Count() == 0);
         }
 
         public bool IsUsernnameValid(string Username){
@@ -97,8 +97,10 @@ namespace code
                 .Where(u => u.Username.Equals(user.Username))
                 .ToList();
             //KEEP EYE ON THIS, DON'T FULLY TRUST    
-            query1.ForEach(u => u.Password = GetHash(newPassword));
-            query2.ForEach(u => u.Password = GetHash(newPassword));
+            // query1.ForEach(u => u.Password = GetHash(newPassword));
+            // query2.ForEach(u => u.Password = GetHash(newPassword));
+            query1.ForEach(u => u.Password = newPassword);
+            query2.ForEach(u => u.Password = newPassword);
             db.SaveChanges();
         }
 

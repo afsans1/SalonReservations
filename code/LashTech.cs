@@ -20,6 +20,7 @@ namespace code {
 
         public LashTech(String firstname, String lastname, String username, String password, SalonContext context) : base(firstname, lastname, username, password, context) { }
 
+        // Makes resources in the database go down based on the type of service
         public override void DoService(ResourceManager resourceManager) {
             resourceManager.UseResource("Sanitizing Wipes", 2);
             resourceManager.UseResource("Eye Tape", 2);
@@ -43,6 +44,7 @@ namespace code {
             Restock(resourceManager);
         }
 
+        // Adds resources to the database when the amount is low
         public override void Restock(ResourceManager resourceManager) {
             if (resourceManager.GetResource("Sanitizing Wipes").count <= 1)
                 resourceManager.AddResource("Sanitizing Wipes", 40);

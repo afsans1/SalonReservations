@@ -32,7 +32,6 @@ namespace SchedulingApp.ViewModels {
             }
         }
 
-
         private Client _client;
         private Esthetician _esthetician;
         private String _detail;
