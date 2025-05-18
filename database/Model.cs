@@ -19,9 +19,8 @@ public class SalonContext : DbContext{
     string? DBPort = Environment.GetEnvironmentVariable("DATABASE_PORT");
     string? DBHost = Environment.GetEnvironmentVariable("DATABASE_HOST");
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder){
-        optionsBuilder.UseNpgsql($"Host=cspostgres.dawsoncollege.qc.ca;Port=5432;Database=rabberjackies;Username=2344029;Password=rOblOx117!");   
-        // optionsBuilder.UseNpgsql($"Host=cspostgres.dawsoncollege.qc.ca;Port=5432;Database=rabberjackies;Username=2344029;Password={DBPassword}");
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder){ 
+        optionsBuilder.UseNpgsql($"Host=cspostgres.dawsoncollege.qc.ca;Port=5432;Database=rabberjackies;Username=2344029;Password={DBPassword}");
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder){
