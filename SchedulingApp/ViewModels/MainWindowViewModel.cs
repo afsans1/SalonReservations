@@ -1,12 +1,12 @@
-﻿﻿﻿﻿using ReactiveUI;
+﻿﻿using ReactiveUI;
 using code;
 using System.Reactive;
 using Avalonia.Controls.Platform;
 using Microsoft.Extensions.DependencyModel.Resolution;
+using System.Reactive.Linq;
 namespace SchedulingApp.ViewModels;
 public partial class MainWindowViewModel : ViewModelBase {
     User? User{get;set;}
-    Client Client;
     private ViewModelBase _content;
     public SalonContext SalonContext { get; }
     public UserManager UserManager { get; }
@@ -20,30 +20,35 @@ public partial class MainWindowViewModel : ViewModelBase {
 
     public MainWindowViewModel() {
         SalonContext = new SalonContext();
-        UserManager = new UserManager();
+        UserManager = new UserManager(SalonContext);
 
         Appointment = ReactiveCommand.Create(() => ShowUserAppointment());
 
         ShowLogin();
     }
 
-    private void ShowLogin(){
-        LoginViewModel lvm = new LoginViewModel(SalonContext, UserManager);
-        lvm.Login.Subscribe(x => {PrepareMainPage(lvm.LoginUser());});
-        lvm.Register.Subscribe(x => {PrepareMainPage(lvm.RegisterUser(Client));});
+    private void ShowLogin() {
+        LoginViewModel lvm = new LoginViewModel(UserManager);
+
+        lvm.Login.Subscribe(user => { PrepareMainPage(user); });
+        lvm.Register.Subscribe(user => { PrepareMainPage(user); });
+
         Content = lvm;
     }
 
-    private void BookAppointment(){
-        BookedAppointment ba = new BookedAppointment();
-        bvm = new BookAppointmentViewModel(ba, UserManager);
-        // bvm.GetBookedAppointmentCommand.Subscribe(x=> {PrepareMainPage(bvm.AddAppointment(bvm.bookedAppointment));});
+    private void ShowProfile(User user){
+        ProfileViewModel pvm = new ProfileViewModel(UserManager, user);
+        pvm.CurrentLoggedUser = user;
 
+        Content = pvm;
     }
+
     public void PrepareMainPage(User user){
         User = user;
+
         BookedAppointment ba = new BookedAppointment();
         bvm = new BookAppointmentViewModel(ba, UserManager);
+        bvm.AddAppointmentCommand.Subscribe(x => { ShowProfile(user); });
         Content = bvm;
     }
 
@@ -52,7 +57,6 @@ public partial class MainWindowViewModel : ViewModelBase {
     }
     private void DisplayAppointment(BookedAppointment appointment) {
         bvm = new BookAppointmentViewModel(appointment, UserManager);
-        // Content = bvm;  //needs to be using ReactiveUI
     }
 
 

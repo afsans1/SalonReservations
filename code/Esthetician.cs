@@ -21,6 +21,7 @@ namespace code {
 
         public abstract void Restock(ResourceManager resourceManager);
 
+        // Shows an estheticians appointments
         public override String ShowCalendar() {
             String Calendar = "";
             foreach(BookedAppointment Appointment in Appointments) {
@@ -29,6 +30,8 @@ namespace code {
             }
             return Calendar;
         }
+
+        // Adds a new appointment to the estheticians calendar
         public void ModifyCalendar(int day, int month, int year, int Hour, Client client, String detail) {
             BookedAppointment newAppointment = new BookedAppointment(day, month, year, Hour, client, this, detail);
             Appointments.Add(newAppointment);
