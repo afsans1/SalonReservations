@@ -4,7 +4,13 @@ namespace code {
         public int Balance {get; set;}
 
         public Client() {}
-        public Client(String firstname, String lastname, String username, String password, BookedAppointment? bookedappointment, int balance) : base(firstname, lastname, username, password){
+        
+        public Client(String firstname, String lastname, String username, String password) : base(firstname, lastname, username, password){
+            this.BookedAppointment = null;
+            this.Balance = 100;
+        }
+        public Client(String firstname, String lastname, String username, String password, BookedAppointment? bookedappointment, int balance) : base(firstname, lastname, username, password)
+        {
             this.BookedAppointment = bookedappointment;
             this.Balance = balance;
         }

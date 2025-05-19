@@ -19,7 +19,7 @@
 
         <TextBlock Text="Appointment:"/>
         <TextBlock Text="{Binding Appointment}" TextWrapping="Wrap"/>
-        <Button Content="Cancel Appointment" Command="{Binding removeAppointment}" />
+        <Button Content="Cancel Appointment" Command="{Binding removeAppointment}" IsEnabled="{Binding Enabled}"/>
 
         <StackPanel HorizontalAlignment="Center"
                 VerticalAlignment="Center"
