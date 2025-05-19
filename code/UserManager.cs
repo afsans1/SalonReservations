@@ -67,14 +67,14 @@ namespace code
             //Hashing has failed for now
             foreach (var client in query1)
             {
-                if (client.Password == GetHash(xPassword))
+                if (client.Password == xPassword)
                 {
                     return client;
                 }
             }
             foreach (var staff in query2)
             {
-                if (staff.Password == GetHash(xPassword))
+                if (staff.Password == xPassword)
                 {
                     return staff;
                 }
@@ -117,11 +117,12 @@ namespace code
             var query2 = db.Esthetician
                 .Where(u => u.Username.Equals(user.Username))
                 .ToList();
+            user.Password = GetHash(newPassword);
             //KEEP EYE ON THIS, DON'T FULLY TRUST    
             // query1.ForEach(u => u.Password = GetHash(newPassword));
             // query2.ForEach(u => u.Password = GetHash(newPassword));
-            query1.ForEach(u => u.Password = newPassword);
-            query2.ForEach(u => u.Password = newPassword);
+            query1.ForEach(u => u.Password = GetHash(newPassword));
+            query2.ForEach(u => u.Password = GetHash(newPassword));
             db.SaveChanges();
         }
 
