@@ -6,9 +6,9 @@ using System.Collections.Generic;
 
 
 // namespace model;
-public class SalonContext : DbContext{
-    
-    public DbSet<BookedAppointment> BookedAppointment { get; set; }
+public class SalonContext : DbContext
+{
+    public virtual DbSet<BookedAppointment> BookedAppointment { get; set; }
     public virtual DbSet<Client> Client { get; set; }
     public virtual DbSet<Esthetician> Esthetician { get; set; }
     public virtual DbSet<Resources> Resources { get; set; }
@@ -20,7 +20,11 @@ public class SalonContext : DbContext{
     string? DBHost = Environment.GetEnvironmentVariable("DATABASE_HOST");
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder){ 
+<<<<<<< HEAD
+        optionsBuilder.UseNpgsql($"Host=cspostgres.dawsoncollege.qc.ca;Port=5432;Database=rabberjackies;Username={DBUser};Password={DBPassword}");
+=======
         optionsBuilder.UseNpgsql($"Host=cspostgres.dawsoncollege.qc.ca;Port=5432;Database=rabberjackies;Username=2334512;Password=Driverslicense1");
+>>>>>>> 3a1fbf0fa12f8c7c443d7858342701b8fb8a652d
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder){
