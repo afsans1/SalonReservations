@@ -55,12 +55,7 @@ namespace SchedulingApp.ViewModels {
             Login = ReactiveCommand.Create(() => LoginUser(), loginEnabled);
 
             Register = ReactiveCommand.Create(() => {
-                var newClient = new Client {
-                    FirstName = FirstName,
-                    LastName = LastName,
-                    Username = Username,
-                    Password = Password
-                };
+                var newClient = new Client(FirstName,LastName,Username,Password);
                 return RegisterUser(newClient);
             });
             ShowRegisterFields = ReactiveCommand.Create(() => { Registering = true; });
