@@ -398,11 +398,9 @@ public class TestDataBase{
         clients.Add(new Client("this", "is_not", "a_real", "person",null,0));
         
         estheticians.Add(new LashTech("this", "is_not", "a_real", "person",null));
-        estheticians.Add(new NailTech("Fname", "Lname", "username", "password",null));
-
+        
         var service = new UserManager(mockContext.Object);
         Client client = new Client("Fname", "Lname", "username", "password", null,0);
-        LashTech staff = new LashTech("this", "is_not", "a_real", "person", null);
         
         var clientData = clients.AsQueryable();
         mockClient.As<IQueryable<Client>>().Setup(m=>m.Provider).Returns(clientData.Provider);

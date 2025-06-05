@@ -64,10 +64,10 @@ namespace code
                 .Where(u => u.Username.Equals(xUsername))
                 .ToList();
             //Could be simplified with some other query... probably
-            //Hashing has failed for now
+            
             foreach (var client in query1)
             {
-                if (client.Password == xPassword)
+                if (client.Password.Equals(GetHash(xPassword)))
                 {
                     return client;
                 }
@@ -81,6 +81,8 @@ namespace code
             }
             throw new Exception("Invalid Password");
         }
+
+
 
         //Verifies that the Username is unique and that it and the Password are valid before adding to the database and automatically returning the newly created Client
         public User SignUp(Client newClient)
@@ -99,11 +101,11 @@ namespace code
                 db.SaveChanges();
                 try
                 {
-                    return Login(newClient.Username, newClient.Password);
+                    return newClient;
                 }
-                catch (Exception)
+                catch (Exception e)
                 {
-                    throw new Exception("Something went wrong");
+                    throw new Exception("Something went wrong" + e);
                 }
             }
         }
