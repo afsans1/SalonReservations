@@ -88,10 +88,10 @@ public class TestNailTech {
         NailTech nailtech = new NailTech("Nail", "Tech", "username", "password", mockContext.Object);
         Client client = new Client("Fname", "Lname", "username", "password", null,0);
 
-        BookedAppointment testappointment = new BookedAppointment(21, 5, 2025, 4, client, nailtech, "green acrylics");
+        BookedAppointment testappointment = new BookedAppointment(21, 9, 2025, 4, client, nailtech, "green acrylics");
         nailtech.Appointments.Add(testappointment);
 
-        String expected = "Fname Lname's Appointment on 21/5/2025 at 4, with Nail Tech: green acrylics\n";
+        String expected = "Fname Lname's Appointment on 21/9/2025 at 4, with Nail Tech: green acrylics\n";
         Assert.AreEqual(expected, nailtech.ShowCalendar());
     }
 
