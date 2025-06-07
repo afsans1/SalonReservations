@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SchedulingApp.Views.LoginView">
+
+<StackPanel HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Width="400">
+    
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto"
+                x:Name="Root">
+                <TextBlock Classes="h1" Text="Esthetician Scheduling" />
+
+                <TextBox AcceptsReturn="False"
+                        Text="{Binding Username}"
+                        Watermark="Username"
+                        Grid.Row="1" />
+
+                <TextBox AcceptsReturn="False"
+                        Text="{Binding Password}"
+                        Watermark="Password"
+                        PasswordChar="·"
+                        Grid.Row="2" />
+
+                <TextBox Text="{Binding FirstName}" 
+                        Watermark="First Name" 
+                        Grid.Row="3" 
+                        IsVisible="{Binding Registering}"/>
+
+                <TextBox Text="{Binding LastName}" 
+                        Watermark="Last Name" 
+                        Grid.Row="4" 
+                        IsVisible="{Binding Registering}"/>
+        </Grid>
+        <StackPanel HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Width="200">
+                <Button Command="{Binding ShowRegisterFields}" Content="Register" />
+                <Button Command="{Binding Register}" Content="Submit Registration" IsVisible="{Binding Registering}" />
+                <Button Command="{Binding Login}">Login</Button>
+        </StackPanel>
+  </StackPanel>
+</UserControl>
